@@ -1,13 +1,17 @@
 (() => {
   'use strict';
 
+  const ACTIVE_BANK_KEY = 'net_test_active_bank_v1';
+
   const state = {
+    banks: [],
+    activeBankId: null,
     questions: [],
-    stats: { version: 1, updatedAt: null, questions: {}, sessions: [] },
+    stats: { version: 2, updatedAt: null, banks: {} },
     checkMode: 'instant', // 'instant' | 'exam'
     shuffleOptions: true,
     topicFilter: 'all',
-    quiz: null, // active quiz state
+    quiz: null,
     lastSummary: null,
     timerInterval: null,
   };
@@ -31,8 +35,7 @@
 
   function formatDate(iso) {
     if (!iso) return '—';
-    const d = new Date(iso);
-    return d.toLocaleString('pl-PL', {
+    return new Date(iso).toLocaleString('pl-PL', {
       day: '2-digit',
       month: '2-digit',
       year: 'numeric',
@@ -49,8 +52,23 @@
     showToast._timer = setTimeout(() => t.classList.add('hidden'), 2800);
   }
 
+  function getActiveBank() {
+    return state.banks.find((b) => b.id === state.activeBankId) || state.banks[0] || null;
+  }
+
+  function getBankStats(bankId = state.activeBankId) {
+    const b = state.stats.banks && state.stats.banks[String(bankId)];
+    if (!b) return { updatedAt: null, questions: {}, sessions: [] };
+    return {
+      updatedAt: b.updatedAt || null,
+      questions: b.questions || {},
+      sessions: Array.isArray(b.sessions) ? b.sessions : [],
+    };
+  }
+
   function getQStat(qid) {
-    return state.stats.questions[String(qid)] || null;
+    const bs = getBankStats();
+    return bs.questions[String(qid)] || null;
   }
 
   function isWeakQuestion(qid) {
@@ -75,55 +93,168 @@
     return sa.every((v, i) => v === sb[i]);
   }
 
-  // API helpers
-  async function loadData() {
-    const [qRes, sRes] = await Promise.all([
-      fetch('/api/questions'),
-      fetch('/api/stats'),
-    ]);
-    state.questions = await qRes.json();
-    state.stats = await sRes.json();
-    populateTopicFilter();
-    renderHome();
-  }
-
-  async function saveAnswerToServer(questionId, isCorrect) {
-    try {
+  // /*__API_START__*/
+  const API = {
+    isStandalone: false,
+    async getBanks() {
+      const res = await fetch('/api/banks');
+      return res.json();
+    },
+    async getBankQuestions(bankId) {
+      const res = await fetch(`/api/banks/${encodeURIComponent(bankId)}`);
+      return res.json();
+    },
+    async getStats() {
+      const res = await fetch('/api/stats');
+      return res.json();
+    },
+    async saveAnswer(bankId, questionId, isCorrect) {
       const res = await fetch('/api/stats/answer', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ questionId, isCorrect }),
+        body: JSON.stringify({ bankId, questionId, isCorrect }),
       });
-      if (res.ok) state.stats = await res.json();
-    } catch (err) {
-      console.error('Błąd zapisu odpowiedzi:', err);
-    }
-  }
-
-  async function saveBatchAnswersToServer(answers) {
-    try {
+      return res.ok ? res.json() : null;
+    },
+    async saveBatchAnswers(bankId, answers) {
       const res = await fetch('/api/stats/answer', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ answers }),
+        body: JSON.stringify({ bankId, answers }),
       });
-      if (res.ok) state.stats = await res.json();
-    } catch (err) {
-      console.error('Błąd zapisu serii odpowiedzi:', err);
-    }
-  }
-
-  async function saveSessionToServer(payload) {
-    try {
+      return res.ok ? res.json() : null;
+    },
+    async saveSession(bankId, payload) {
       const res = await fetch('/api/stats/session', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({ bankId, ...payload }),
       });
-      if (res.ok) state.stats = await res.json();
-    } catch (err) {
-      console.error('Błąd zapisu sesji:', err);
+      return res.ok ? res.json() : null;
+    },
+    async importStats(json) {
+      const res = await fetch('/api/stats/import', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(json),
+      });
+      if (!res.ok) throw new Error('Nieprawidłowy plik JSON');
+      return res.json();
+    },
+    async resetBankStats(bankId) {
+      const res = await fetch('/api/stats/reset', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ bankId }),
+      });
+      return res.ok ? res.json() : null;
+    },
+  };
+  // /*__API_END__*/
+
+  async function loadInitialData() {
+    const [banks, stats] = await Promise.all([API.getBanks(), API.getStats()]);
+    state.banks = banks;
+    state.stats = stats;
+
+    let savedBank = null;
+    try {
+      savedBank = localStorage.getItem(ACTIVE_BANK_KEY);
+    } catch {}
+    const initialId =
+      banks.find((b) => b.id === savedBank)?.id || banks[0]?.id || null;
+
+    renderBankSelect();
+    if (initialId) {
+      await selectBank(initialId, false);
     }
+  }
+
+  async function selectBank(bankId, notify = true) {
+    if (state.quiz) {
+      if (!confirm('Zmiana zestawu przerwie bieżący test. Kontynuować?')) {
+        $('bank-select').value = state.activeBankId;
+        return;
+      }
+      clearInterval(state.timerInterval);
+      state.quiz = null;
+      switchView('home');
+    }
+
+    state.activeBankId = bankId;
+    state.topicFilter = 'all';
+    try {
+      localStorage.setItem(ACTIVE_BANK_KEY, bankId);
+    } catch {}
+
+    state.questions = await API.getBankQuestions(bankId);
+    $('bank-select').value = bankId;
+
+    const bank = getActiveBank();
+    if (bank) {
+      $('brand-sub').textContent = `${bank.title} · ${state.questions.length} pytań`;
+      $('mode-ordered-badge').textContent = `1 → ${state.questions.length}`;
+    }
+
+    populateTopicFilter();
+    renderHome();
+    if ($('view-stats').classList.contains('active')) {
+      renderStats();
+    }
+    if (notify && bank) {
+      showToast(`Wybrano zestaw: ${bank.title}`);
+    }
+  }
+
+  function renderBankSelect() {
+    const sel = $('bank-select');
+    sel.innerHTML = '';
+    state.banks.forEach((b) => {
+      const opt = document.createElement('option');
+      opt.value = b.id;
+      opt.textContent = `${b.title} (${b.count})`;
+      sel.appendChild(opt);
+    });
+  }
+
+  function renderBankCards() {
+    const grid = $('bank-grid');
+    grid.innerHTML = '';
+    $('banks-count-label').textContent =
+      state.banks.length === 1
+        ? '1 zestaw dostępny'
+        : `${state.banks.length} zestawy dostępne`;
+
+    state.banks.forEach((b) => {
+      const bs = getBankStats(b.id);
+      const qVals = Object.values(bs.questions);
+      const seen = qVals.filter((s) => s.attempts > 0).length;
+      const attempts = qVals.reduce((acc, s) => acc + s.attempts, 0);
+      const correct = qVals.reduce((acc, s) => acc + s.correct, 0);
+      const accPct = attempts > 0 ? `${Math.round((correct / attempts) * 100)}%` : '—';
+
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = `bank-card ${b.id === state.activeBankId ? 'active' : ''}`;
+      card.innerHTML = `
+        <div class="bank-card-top">
+          <span class="bank-card-title"></span>
+          <span class="tag topic-tag"></span>
+        </div>
+        <div class="bank-card-desc"></div>
+        <div class="bank-card-meta">
+          <span>${b.count} pytań${b.diagramCount ? ` · ${b.diagramCount} diagramów` : ''}</span>
+          <span>Postęp: ${seen}/${b.count} · ${accPct}</span>
+        </div>
+      `;
+      card.querySelector('.bank-card-title').textContent = b.title;
+      card.querySelector('.topic-tag').textContent = b.tag || 'Zestaw';
+      card.querySelector('.bank-card-desc').textContent = b.description || '';
+      card.addEventListener('click', () => {
+        if (b.id !== state.activeBankId) selectBank(b.id, true);
+      });
+      grid.appendChild(card);
+    });
   }
 
   // Views
@@ -147,7 +278,7 @@
     const diagCount = state.questions.filter((q) => q.image).length;
     sel.innerHTML = `
       <option value="all">Wszystkie pytania (${state.questions.length})</option>
-      <option value="diagrams">Tylko z diagramami (${diagCount})</option>
+      ${diagCount > 0 ? `<option value="diagrams">Tylko z diagramami (${diagCount})</option>` : ''}
     `;
     Object.entries(counts)
       .sort((a, b) => b[1] - a[1])
@@ -171,8 +302,10 @@
 
   // HOME
   function renderHome() {
+    renderBankCards();
     const totalQ = state.questions.length;
-    const qStats = Object.values(state.stats.questions);
+    const bs = getBankStats();
+    const qStats = Object.values(bs.questions);
     const seen = qStats.filter((s) => s.attempts > 0).length;
     const totalAttempts = qStats.reduce((sum, s) => sum + s.attempts, 0);
     const totalCorrect = qStats.reduce((sum, s) => sum + s.correct, 0);
@@ -180,10 +313,11 @@
 
     $('kpi-seen').textContent = `${seen} / ${totalQ}`;
     $('kpi-seen-sub').textContent = `${Math.round((seen / (totalQ || 1)) * 100)}% bazy`;
-    $('kpi-accuracy').textContent = totalAttempts > 0 ? `${Math.round((totalCorrect / totalAttempts) * 100)}%` : '—';
+    $('kpi-accuracy').textContent =
+      totalAttempts > 0 ? `${Math.round((totalCorrect / totalAttempts) * 100)}%` : '—';
     $('kpi-attempts').textContent = `${totalAttempts} odpowiedzi`;
     $('kpi-weak').textContent = String(weakCount);
-    $('kpi-sessions').textContent = String(state.stats.sessions.length);
+    $('kpi-sessions').textContent = String(bs.sessions.length);
 
     $('weak-mode-desc').textContent =
       weakCount > 0
@@ -241,6 +375,7 @@
 
     clearInterval(state.timerInterval);
     state.quiz = {
+      bankId: state.activeBankId,
       mode,
       modeLabel,
       checkMode: state.checkMode,
@@ -284,7 +419,7 @@
     }
 
     $('q-number').textContent = `Pytanie #${q.id}`;
-    $('q-topic').textContent = q.topic;
+    $('q-topic').textContent = q.topic || 'Ogólne';
 
     const multiTag = $('q-multi-tag');
     if (q.selectCount > 1) {
@@ -294,7 +429,6 @@
       multiTag.classList.add('hidden');
     }
 
-    // Per-question historical stat badge
     const histBadge = $('q-history-badge');
     const qs = getQStat(q.id);
     histBadge.className = 'q-history-badge';
@@ -325,7 +459,6 @@
       diagWrap.classList.add('hidden');
     }
 
-    // Render options
     const optList = $('q-options');
     optList.innerHTML = '';
     const labels = ['a', 'b', 'c', 'd', 'e', 'f'];
@@ -364,7 +497,6 @@
       optList.appendChild(btn);
     });
 
-    // Explanation box
     const expBox = $('q-explanation');
     if (item.checked) {
       expBox.classList.remove('hidden', 'is-correct', 'is-wrong');
@@ -372,12 +504,11 @@
       $('q-explanation-title').textContent = item.isCorrect
         ? '✓ Poprawna odpowiedź!'
         : '✕ Błędna odpowiedź';
-      $('q-explanation-text').textContent = q.explanation;
+      $('q-explanation-text').textContent = q.explanation || '';
     } else {
       expBox.classList.add('hidden');
     }
 
-    // Action buttons
     $('btn-prev').disabled = quiz.index === 0;
     const isLast = quiz.index === total - 1;
 
@@ -398,7 +529,6 @@
         }
       }
     } else {
-      // Exam mode
       $('btn-check').classList.add('hidden');
       if (isLast) {
         $('btn-next').classList.add('hidden');
@@ -470,7 +600,8 @@
     item.checked = true;
     item.isCorrect = arraysEqualAsSet(item.selected, item.question.correct);
     renderQuestion();
-    await saveAnswerToServer(item.question.id, item.isCorrect);
+    const updated = await API.saveAnswer(quiz.bankId, item.question.id, item.isCorrect);
+    if (updated) state.stats = updated;
     renderQuestion();
   }
 
@@ -481,7 +612,6 @@
 
     const durationSec = Math.floor((Date.now() - quiz.startedAt) / 1000);
 
-    // If exam mode or unchecked answers remain, evaluate them
     const batchToSave = [];
     for (const item of quiz.items) {
       if (!item.checked) {
@@ -499,7 +629,8 @@
     }
 
     if (batchToSave.length > 0) {
-      await saveBatchAnswersToServer(batchToSave);
+      const updated = await API.saveBatchAnswers(quiz.bankId, batchToSave);
+      if (updated) state.stats = updated;
     }
 
     const total = quiz.items.length;
@@ -508,7 +639,7 @@
       .filter((it) => !it.isCorrect)
       .map((it) => it.question.id);
 
-    await saveSessionToServer({
+    const updated = await API.saveSession(quiz.bankId, {
       mode: quiz.mode,
       modeLabel: quiz.modeLabel,
       total,
@@ -516,6 +647,7 @@
       durationSec,
       wrongIds,
     });
+    if (updated) state.stats = updated;
 
     state.lastSummary = {
       modeLabel: quiz.modeLabel,
@@ -547,7 +679,8 @@
     $('summary-frac').textContent = `${s.correct} / ${s.total}`;
     $('summary-title').textContent =
       pct >= 80 ? 'Świetny wynik!' : pct >= 50 ? 'Nieźle, ale warto powtórzyć!' : 'Wymaga powtórki';
-    $('summary-meta').textContent = `${s.modeLabel} · Czas: ${formatDuration(s.durationSec)} · Błędnych: ${s.wrongIds.length} · Zapisano w data/stats.json`;
+    const bankTitle = getActiveBank()?.title || '';
+    $('summary-meta').textContent = `${bankTitle} · ${s.modeLabel} · Czas: ${formatDuration(s.durationSec)} · Błędnych: ${s.wrongIds.length}`;
 
     const retryBtn = $('btn-retry-wrong');
     if (s.wrongIds.length > 0) {
@@ -590,7 +723,7 @@
       div.innerHTML = `
         <div class="question-tags">
           <span class="tag id-tag">#${q.id}</span>
-          <span class="tag topic-tag">${q.topic}</span>
+          <span class="tag topic-tag">${q.topic || 'Ogólne'}</span>
           <span class="tag ${it.isCorrect ? 'badge-acc good' : 'badge-acc bad'}">${it.isCorrect ? 'Poprawna' : 'Błędna'}</span>
         </div>
         <div class="review-q"></div>
@@ -602,12 +735,10 @@
       div.querySelector('.review-q').textContent = q.text;
       div.querySelector('.u-ans').textContent = userTexts;
       if (!it.isCorrect) div.querySelector('.c-ans').textContent = correctTexts;
-      div.querySelector('.review-exp').textContent = q.explanation;
+      div.querySelector('.review-exp').textContent = q.explanation || '';
 
       const diag = div.querySelector('.diagram-wrap');
-      if (diag) {
-        diag.addEventListener('click', () => openLightbox(q.image));
-      }
+      if (diag) diag.addEventListener('click', () => openLightbox(q.image));
 
       list.appendChild(div);
     });
@@ -615,17 +746,21 @@
 
   // STATS VIEW
   function renderStats() {
-    $('stats-updated').textContent = state.stats.updatedAt
-      ? `Plik: data/stats.json · Ostatni zapis: ${formatDate(state.stats.updatedAt)}`
-      : 'Plik: data/stats.json · Brak jeszcze zapisanych odpowiedzi';
+    const bank = getActiveBank();
+    const bs = getBankStats();
+    $('stats-title').textContent = bank ? `Statystyki: ${bank.title}` : 'Statystyki nauki';
+    const saveLabel = API.isStandalone ? 'Zapis lokalny (JSON)' : 'Plik: data/stats.json';
+    $('stats-updated').textContent = bs.updatedAt
+      ? `${saveLabel} · Ostatni zapis: ${formatDate(bs.updatedAt)}`
+      : `${saveLabel} · Brak jeszcze zapisanych odpowiedzi w tym zestawie`;
 
-    // Topic breakdown
     const topicMap = {};
     for (const q of state.questions) {
-      if (!topicMap[q.topic]) {
-        topicMap[q.topic] = { total: 0, seen: 0, attempts: 0, correct: 0, wrong: 0 };
+      const tName = q.topic || 'Ogólne';
+      if (!topicMap[tName]) {
+        topicMap[tName] = { total: 0, seen: 0, attempts: 0, correct: 0, wrong: 0 };
       }
-      const t = topicMap[q.topic];
+      const t = topicMap[tName];
       t.total += 1;
       const qs = getQStat(q.id);
       if (qs && qs.attempts > 0) {
@@ -662,7 +797,7 @@
           <div class="topic-row-sub">Przerobione: ${data.seen}/${data.total} · Próby: ${data.attempts} · Błędy: ${data.wrong}</div>
         `;
         row.addEventListener('click', () => {
-          const qs = state.questions.filter((q) => q.topic === topic);
+          const qs = state.questions.filter((q) => (q.topic || 'Ogólne') === topic);
           startQuiz('all_random', qs, `Dział: ${topic} (${qs.length})`);
         });
         topicGrid.appendChild(row);
@@ -704,7 +839,8 @@
     tbody.innerHTML = '';
 
     if (rows.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="7" style="color:var(--muted);text-align:center;padding:24px">Brak pytań spełniających wybrany filtr.</td></tr>';
+      tbody.innerHTML =
+        '<tr><td colspan="7" style="color:var(--muted);text-align:center;padding:24px">Brak pytań spełniających wybrany filtr.</td></tr>';
       return;
     }
 
@@ -720,7 +856,7 @@
       tr.innerHTML = `
         <td><strong>#${q.id}</strong>${q.image ? ' 🖼️' : ''}</td>
         <td class="q-cell"></td>
-        <td><span class="tag topic-tag">${q.topic}</span></td>
+        <td><span class="tag topic-tag">${q.topic || 'Ogólne'}</span></td>
         <td>${s.attempts}</td>
         <td style="color:${s.wrong > 0 ? '#fca5a5' : 'var(--muted)'};font-weight:${s.wrong > 0 ? 700 : 400}">${s.wrong}</td>
         <td><span class="badge-acc ${badgeCls}">${pct !== null ? pct + '%' : '—'}</span></td>
@@ -733,13 +869,15 @@
   }
 
   function renderSessionsList() {
+    const bs = getBankStats();
     const list = $('sessions-list');
     list.innerHTML = '';
-    if (!state.stats.sessions.length) {
-      list.innerHTML = '<div class="muted-text">Brak ukończonych testów. Rozpocznij pierwszy test ze strony Start!</div>';
+    if (!bs.sessions.length) {
+      list.innerHTML =
+        '<div class="muted-text">Brak ukończonych testów w tym zestawie. Rozpocznij pierwszy test ze strony Start!</div>';
       return;
     }
-    state.stats.sessions.slice(0, 20).forEach((sess) => {
+    bs.sessions.slice(0, 20).forEach((sess) => {
       const pct = Math.round((sess.correct / (sess.total || 1)) * 100);
       const cls = pct >= 80 ? 'good' : pct >= 50 ? 'mid' : 'bad';
       const row = document.createElement('div');
@@ -758,7 +896,6 @@
     });
   }
 
-  // Lightbox
   function openLightbox(src) {
     $('lightbox-img').src = src;
     $('lightbox').classList.remove('hidden');
@@ -767,8 +904,11 @@
     $('lightbox').classList.add('hidden');
   }
 
-  // Event bindings
   function bindEvents() {
+    $('bank-select').addEventListener('change', (e) => {
+      selectBank(e.target.value, true);
+    });
+
     $('btn-brand').addEventListener('click', () => {
       if (state.quiz && !confirm('Przerwać bieżący test i wrócić do ekranu startowego?')) return;
       clearInterval(state.timerInterval);
@@ -785,7 +925,6 @@
       });
     });
 
-    // Settings
     $('check-mode-toggle').addEventListener('click', (e) => {
       const btn = e.target.closest('.seg-btn');
       if (!btn) return;
@@ -803,12 +942,10 @@
       state.shuffleOptions = e.target.checked;
     });
 
-    // Mode cards
     document.querySelectorAll('.mode-card').forEach((card) => {
       card.addEventListener('click', () => startQuiz(card.dataset.mode));
     });
 
-    // Quiz controls
     $('btn-prev').addEventListener('click', () => {
       if (state.quiz && state.quiz.index > 0) {
         state.quiz.index -= 1;
@@ -841,7 +978,6 @@
       }
     });
 
-    // Summary controls
     $('btn-retry-wrong').addEventListener('click', () => {
       if (!state.lastSummary) return;
       const wrongQs = state.lastSummary.wrongIds
@@ -863,7 +999,6 @@
       renderSummaryReview();
     });
 
-    // Stats controls
     $('stats-filter').addEventListener('change', renderStatsTable);
     $('stats-sort').addEventListener('change', renderStatsTable);
     $('btn-practice-weak-from-stats').addEventListener('click', () => startQuiz('weak'));
@@ -876,7 +1011,7 @@
       a.download = `net-test-stats-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast('Pobrano plik stats.json');
+      showToast('Pobrano plik stats.json (wszystkie zestawy)');
     });
 
     $('input-import-json').addEventListener('change', async (e) => {
@@ -885,15 +1020,9 @@
       try {
         const text = await file.text();
         const json = JSON.parse(text);
-        const res = await fetch('/api/stats/import', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(json),
-        });
-        if (!res.ok) throw new Error('Nieprawidłowy plik JSON');
-        state.stats = await res.json();
+        state.stats = await API.importStats(json);
         renderStats();
-        showToast('Zaimportowano statystyki do data/stats.json!');
+        showToast('Zaimportowano statystyki z pliku JSON!');
       } catch (err) {
         showToast('Błąd importu: ' + err.message);
       } finally {
@@ -902,20 +1031,19 @@
     });
 
     $('btn-reset-stats').addEventListener('click', async () => {
-      if (!confirm('Czy na pewno wyzerować wszystkie statystyki w data/stats.json?')) return;
-      const res = await fetch('/api/stats/reset', { method: 'POST' });
-      if (res.ok) {
-        state.stats = await res.json();
+      const bankTitle = getActiveBank()?.title || state.activeBankId;
+      if (!confirm(`Czy na pewno wyzerować statystyki dla zestawu „${bankTitle}”?`)) return;
+      const updated = await API.resetBankStats(state.activeBankId);
+      if (updated) {
+        state.stats = updated;
         renderStats();
-        showToast('Statystyki zostały zresetowane.');
+        showToast(`Zresetowano statystyki zestawu: ${bankTitle}`);
       }
     });
 
-    // Lightbox
     $('lightbox-close').addEventListener('click', closeLightbox);
     $('lightbox-x').addEventListener('click', closeLightbox);
 
-    // Keyboard shortcuts
     document.addEventListener('keydown', (e) => {
       if (!$('lightbox').classList.contains('hidden')) {
         if (e.key === 'Escape') closeLightbox();
@@ -961,8 +1089,8 @@
   }
 
   bindEvents();
-  loadData().catch((err) => {
+  loadInitialData().catch((err) => {
     console.error(err);
-    showToast('Nie udało się wczytać danych z serwera.');
+    showToast('Nie udało się wczytać danych.');
   });
 })();

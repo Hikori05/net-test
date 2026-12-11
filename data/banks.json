@@ -1,0 +1,9 @@
+[
+  {
+    "id": "kolos-ts",
+    "title": "Kolos TS (kartka)",
+    "tag": "Kolokwium",
+    "description": "100 pytań z podstaw sieci na kolokwium na kartce (w tym 10 diagramów).",
+    "file": "data/banks/kolos-ts.json"
+  }
+]
