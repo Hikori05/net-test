@@ -1,0 +1,10 @@
+{
+  "name": "net-test",
+  "version": "1.0.0",
+  "description": "Narzędzie do nauki i testów sieciowych na podstawie pytania-TS.pdf z zapisem statystyk w JSON",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "rebuild-questions": "python3 scripts/build_questions.py"
+  }
+}

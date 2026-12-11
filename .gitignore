@@ -1,0 +1,7 @@
+*.pdf
+data/stats.json
+data/*.tmp
+node_modules/
+.DS_Store
+__pycache__/
+*.pyc

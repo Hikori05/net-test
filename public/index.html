@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Net-Test — Trener sieciowy (pytania-TS.pdf)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="btn-brand" role="button" tabindex="0">
+        <span class="brand-icon">⚡</span>
+        <div>
+          <div class="brand-title">Net-Test</div>
+          <div class="brand-sub">Baza 100 pytań z pytania-TS.pdf</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <button class="nav-btn active" data-view="home">Start</button>
+        <button class="nav-btn" data-view="stats">Statystyki</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HOME VIEW -->
+    <section id="view-home" class="view active">
+      <div class="kpi-grid" id="home-kpis">
+        <div class="kpi-card">
+          <div class="kpi-label">Przerobione pytania</div>
+          <div class="kpi-value" id="kpi-seen">0 / 100</div>
+          <div class="kpi-sub" id="kpi-seen-sub">0% bazy</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Ogólna skuteczność</div>
+          <div class="kpi-value" id="kpi-accuracy">—</div>
+          <div class="kpi-sub" id="kpi-attempts">0 odpowiedzi</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Pytania z problemami</div>
+          <div class="kpi-value warn" id="kpi-weak">0</div>
+          <div class="kpi-sub">skuteczność &lt; 70% lub ostatnio błędne</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Ukończone testy</div>
+          <div class="kpi-value" id="kpi-sessions">0</div>
+          <div class="kpi-sub" id="kpi-json-status">Zapis: data/stats.json</div>
+        </div>
+      </div>
+
+      <div class="panel settings-panel">
+        <div class="settings-row">
+          <div class="setting-group">
+            <label class="setting-label">Tryb sprawdzania</label>
+            <div class="segmented" id="check-mode-toggle">
+              <button class="seg-btn active" data-check-mode="instant">Nauka (od razu)</button>
+              <button class="seg-btn" data-check-mode="exam">Egzamin (na końcu)</button>
+            </div>
+          </div>
+
+          <div class="setting-group">
+            <label class="setting-label" for="topic-filter">Zakres pytań</label>
+            <select id="topic-filter" class="select">
+              <option value="all">Wszystkie pytania (100)</option>
+              <option value="diagrams">Tylko z diagramami (10)</option>
+            </select>
+          </div>
+
+          <div class="setting-group checkbox-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="shuffle-options" checked />
+              <span>Tasuj kolejność odpowiedzi</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="section-title">Wybierz tryb nauki</h2>
+      <div class="mode-grid">
+        <button class="mode-card primary" data-mode="random30">
+          <div class="mode-badge">Najpopularniejszy</div>
+          <div class="mode-title">Test: 30 losowych pytań</div>
+          <div class="mode-desc">Losuje 30 pytań z wybranego zakresu. Idealny do szybkiego sprawdzenia wiedzy jak na kolokwium.</div>
+          <div class="mode-cta">Rozpocznij test →</div>
+        </button>
+
+        <button class="mode-card" data-mode="all_ordered">
+          <div class="mode-badge neutral">1 → 100</div>
+          <div class="mode-title">Wszystkie pytania po kolei</div>
+          <div class="mode-desc">Przejdź systematycznie przez wszystkie pytania w dokładnej kolejności z pliku PDF.</div>
+          <div class="mode-cta">Ucz się po kolei →</div>
+        </button>
+
+        <button class="mode-card" data-mode="all_random">
+          <div class="mode-badge neutral">Pełny mix</div>
+          <div class="mode-title">Wszystkie pytania losowo</div>
+          <div class="mode-desc">Wszystkie pytania z bazy w losowej kolejności — świetne do pełnej powtórki bez zapamiętywania kolejności.</div>
+          <div class="mode-cta">Rozpocznij pełny mix →</div>
+        </button>
+
+        <button class="mode-card warn-card" data-mode="weak">
+          <div class="mode-badge warn">Na podstawie stats.json</div>
+          <div class="mode-title">Powtórka trudnych pytań</div>
+          <div class="mode-desc" id="weak-mode-desc">Skupia się na pytaniach, w których najczęściej popełniasz błędy (posortowane od najtrudniejszych).</div>
+          <div class="mode-cta">Ćwicz trudne →</div>
+        </button>
+      </div>
+    </section>
+
+    <!-- QUIZ VIEW -->
+    <section id="view-quiz" class="view">
+      <div class="quiz-header">
+        <div class="quiz-meta">
+          <span class="pill" id="quiz-mode-pill">Test 30 pytań</span>
+          <span class="pill muted" id="quiz-progress-text">1 / 30</span>
+          <span class="pill muted" id="quiz-timer">00:00</span>
+          <span class="pill success" id="quiz-live-score">0 poprawnych</span>
+        </div>
+        <button class="btn ghost small" id="btn-quit-quiz">Zakończ test</button>
+      </div>
+
+      <div class="progress-bar">
+        <div class="progress-fill" id="quiz-progress-fill" style="width: 0%"></div>
+      </div>
+
+      <div class="panel question-card">
+        <div class="question-top">
+          <div class="question-tags">
+            <span class="tag id-tag" id="q-number">Pytanie #1</span>
+            <span class="tag topic-tag" id="q-topic">Podstawy sieci</span>
+            <span class="tag multi-tag hidden" id="q-multi-tag">Wybierz 2</span>
+          </div>
+          <div class="q-history-badge" id="q-history-badge">Nowe pytanie</div>
+        </div>
+
+        <h1 class="question-text" id="q-text"></h1>
+
+        <pre class="code-block hidden" id="q-code"></pre>
+
+        <div class="diagram-wrap hidden" id="q-diagram-wrap">
+          <img id="q-diagram-img" alt="Diagram do pytania" />
+          <div class="diagram-hint">Kliknij diagram, aby powiększyć</div>
+        </div>
+
+        <div class="options-list" id="q-options"></div>
+
+        <div class="explanation-box hidden" id="q-explanation">
+          <div class="explanation-title" id="q-explanation-title">Wyjaśnienie</div>
+          <div class="explanation-text" id="q-explanation-text"></div>
+        </div>
+
+        <div class="quiz-actions">
+          <button class="btn ghost" id="btn-prev">← Poprzednie</button>
+          <div class="quiz-actions-right">
+            <button class="btn primary" id="btn-check">Sprawdź odpowiedź</button>
+            <button class="btn primary hidden" id="btn-next">Następne pytanie →</button>
+            <button class="btn success hidden" id="btn-finish">Zakończ i zobacz wynik ✓</button>
+          </div>
+        </div>
+
+        <div class="kbd-hints">
+          Skróty: <kbd>1</kbd>–<kbd>6</kbd> wybór odpowiedzi · <kbd>Enter</kbd> sprawdź / dalej · <kbd>←</kbd><kbd>→</kbd> nawigacja
+        </div>
+      </div>
+
+      <div class="panel nav-strip-panel">
+        <div class="nav-strip-title">Nawigacja po pytaniach</div>
+        <div class="nav-strip" id="quiz-nav-strip"></div>
+      </div>
+    </section>
+
+    <!-- SUMMARY VIEW -->
+    <section id="view-summary" class="view">
+      <div class="panel summary-hero">
+        <div class="score-ring" id="summary-ring">
+          <div class="score-ring-val" id="summary-pct">0%</div>
+          <div class="score-ring-sub" id="summary-frac">0 / 0</div>
+        </div>
+        <div class="summary-info">
+          <h2 id="summary-title">Podsumowanie testu</h2>
+          <p class="muted-text" id="summary-meta"></p>
+          <div class="summary-actions">
+            <button class="btn warn-btn hidden" id="btn-retry-wrong">Powtórz błędne pytania</button>
+            <button class="btn primary" id="btn-new-test">Nowy test</button>
+            <button class="btn ghost" id="btn-go-stats">Zobacz statystyki</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-header">
+        <h3>Przegląd odpowiedzi</h3>
+        <div class="segmented" id="review-filter">
+          <button class="seg-btn active" data-rfilter="all">Wszystkie</button>
+          <button class="seg-btn" data-rfilter="wrong">Tylko błędne</button>
+        </div>
+      </div>
+
+      <div id="summary-review-list" class="review-list"></div>
+    </section>
+
+    <!-- STATS VIEW -->
+    <section id="view-stats" class="view">
+      <div class="stats-toolbar">
+        <div>
+          <h2 class="section-title" style="margin:0">Statystyki nauki</h2>
+          <p class="muted-text" id="stats-updated">Zapisywane automatycznie w pliku data/stats.json</p>
+        </div>
+        <div class="toolbar-buttons">
+          <button class="btn primary small" id="btn-practice-weak-from-stats">Ćwicz trudne pytania</button>
+          <button class="btn ghost small" id="btn-export-json">Eksportuj JSON</button>
+          <label class="btn ghost small file-btn">
+            Importuj JSON
+            <input type="file" id="input-import-json" accept="application/json,.json" hidden />
+          </label>
+          <button class="btn danger small" id="btn-reset-stats">Resetuj</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 class="panel-title">Skuteczność według działów</h3>
+        <div id="topic-stats-grid" class="topic-stats-grid"></div>
+      </div>
+
+      <div class="panel">
+        <div class="table-header">
+          <h3 class="panel-title" style="margin:0">Pytania — gdzie masz największy problem</h3>
+          <div class="table-controls">
+            <select id="stats-filter" class="select small-select">
+              <option value="all">Wszystkie (100)</option>
+              <option value="problem">Z błędami / słabe</option>
+              <option value="unseen">Jeszcze nieprzerobione</option>
+              <option value="diagrams">Z diagramami (10)</option>
+            </select>
+            <select id="stats-sort" class="select small-select">
+              <option value="worst">Sortuj: Najtrudniejsze</option>
+              <option value="wrong">Sortuj: Najwięcej błędów</option>
+              <option value="attempts">Sortuj: Najwięcej prób</option>
+              <option value="id">Sortuj: Numer pytania</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="stats-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Pytanie</th>
+                <th>Dział</th>
+                <th>Próby</th>
+                <th>Błędy</th>
+                <th>Skuteczność</th>
+                <th>Ostatnie</th>
+              </tr>
+            </thead>
+            <tbody id="stats-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 class="panel-title">Historia ukończonych testów</h3>
+        <div id="sessions-list" class="sessions-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- IMAGE LIGHTBOX -->
+  <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true">
+    <div class="lightbox-backdrop" id="lightbox-close"></div>
+    <div class="lightbox-content">
+      <button class="lightbox-x" id="lightbox-x" aria-label="Zamknij">✕</button>
+      <img id="lightbox-img" alt="Powiększony diagram" />
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,3220 @@
+[
+  {
+    "id": 1,
+    "text": "Jaka jest cecha sieci odpornej na awarie?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "sieć chroniąca poufne informacje przed nieautoryzowanym dostępem"
+      },
+      {
+        "key": "b",
+        "text": "sieci, która może szybko się rozbudowywać, obsługując nowych użytkowników i aplikacje bez wpływu na wydajność usługi świadczonej istniejącym użytkownikom"
+      },
+      {
+        "key": "c",
+        "text": "sieć wspierającą mechanizm zarządzania przeciążeniem i zapewniającą niezawodne dostarczanie treści wszystkim użytkownikom"
+      },
+      {
+        "key": "d",
+        "text": "sieci, która szybko się regeneruje po awarii i polega na redundancji, aby ograniczyć jej skutki"
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "d"
+    ],
+    "topic": "Podstawy sieci",
+    "explanation": "Sieć odporna na awarie (fault tolerant) wykorzystuje nadmiarowe (redundantne) ścieżki i szybko odzyskuje sprawność po awarii."
+  },
+  {
+    "id": 2,
+    "text": "Trzech pracowników banku korzysta z sieci korporacyjnej. Pierwszy pracownik używa przeglądarki internetowej, aby zobaczyć stronę firmy i przeczytać niektóre ogłoszenia. Drugi pracownik uzyskuje dostęp do korporacyjnej bazy danych, aby wykonać niektóre transakcje finansowe. Trzeci pracownik uczestniczy w ważnej konferencji audio na żywo z innymi menedżerami korporacyjnymi w oddziałach. Jeśli QoS zostanie zaimplementowany w tej sieci, jakie będą priorytety od najwyższego do najniższego z różnych typów danych?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "transakcje finansowe, konferencja audio, strona internetowa"
+      },
+      {
+        "key": "b",
+        "text": "Audio konferencja, transakcje finansowe, strona internetowa"
+      },
+      {
+        "key": "c",
+        "text": "Audio konferencja, strona internetowa, transakcje finansowe"
+      },
+      {
+        "key": "d",
+        "text": "transakcje finansowe, strona internetowa, konferencja audio"
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "b"
+    ],
+    "topic": "Podstawy sieci",
+    "explanation": "QoS nadaje najwyższy priorytet ruchowi czasu rzeczywistego (audio/wideo), następnie krytycznym transakcjom finansowym, a najniższy zwykłemu przeglądaniu WWW."
+  },
+  {
+    "id": 3,
+    "text": "Jaka jest korzyść korzystania z chmury obliczeniowej w sieciach?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "Użytkownicy końcowi mają swobodę korzystania z narzędzi osobistych do dostępu do informacji i komunikacji w sieci biznesowej."
+      },
+      {
+        "key": "b",
+        "text": "Możliwości sieciowe są rozszerzane bez konieczności inwestowania w nową infrastrukturę, personel czy oprogramowanie."
+      },
+      {
+        "key": "c",
+        "text": "Technologia jest zintegrowana z codziennymi urządzeniami, umożliwiając im łączenie się z innymi urządzeniami, czyniąc je bardziej \"inteligentnymi\" lub zautomatyzowanymi."
+      },
+      {
+        "key": "d",
+        "text": "Sieci domowe wykorzystują istniejące okablowanie elektryczne do podłączenia urządzeń do sieci tam, gdzie znajduje się gniazdko elektryczne, oszczędzając na kosztach instalacji kabli danych."
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "b"
+    ],
+    "topic": "Podstawy sieci",
+    "explanation": "Chmura obliczeniowa pozwala skalować zasoby i usługi bez inwestycji w własny sprzęt, infrastrukturę czy personel."
+  },
+  {
+    "id": 4,
+    "text": "Jaka jest funkcja powłoki w systemie operacyjnym?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "Oddziałuje on na sprzęt urządzenia."
+      },
+      {
+        "key": "b",
+        "text": "Odpowiada za interakcję użytkownika z jądrem."
+      },
+      {
+        "key": "c",
+        "text": "Zapewnia dedykowane usługi zapory."
+      },
+      {
+        "key": "d",
+        "text": "Zapewnia usługi ochrony przed włamaniami dla urządzenia."
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "b"
+    ],
+    "topic": "Cisco IOS i konfiguracja",
+    "explanation": "Powłoka (shell) to interfejs (CLI/GUI), poprzez który użytkownik komunikuje się z jądrem systemu operacyjnego."
+  },
+  {
+    "id": 5,
+    "text": "Które połączenie zapewnia bezpieczną sesję CLI z szyfrowaniem do przełącznika Cisco?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "połączenie konsoli"
+      },
+      {
+        "key": "b",
+        "text": "połączenie AUX"
+      },
+      {
+        "key": "c",
+        "text": "połączenie Telnet"
+      },
+      {
+        "key": "d",
+        "text": "połączenie SSH"
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "d"
+    ],
+    "topic": "Cisco IOS i konfiguracja",
+    "explanation": "SSH szyfruje połączenie zdalne CLI (w przeciwieństwie do Telnetu, który przesyła dane otwartym tekstem)."
+  },
+  {
+    "id": 6,
+    "text": "Technik sieciowy próbuje skonfigurować interfejs, wpisując następujące polecenie: Benek(config)# adres IP 192.168.2.1 255.255.255.0. Polecenie to zostaje odrzucone przez urządzenie. Jaki jest powód tego stanu?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "Polecenie jest wprowadzane z niewłaściwego trybu działania."
+      },
+      {
+        "key": "b",
+        "text": "Składnia poleceń jest błędna."
+      },
+      {
+        "key": "c",
+        "text": "Informacje o masce podsieci są nieprawidłowe."
+      },
+      {
+        "key": "d",
+        "text": "Interfejs jest wyłączony i musi być włączony, zanim przełącznik zaakceptuje adres IP."
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "a"
+    ],
+    "topic": "Cisco IOS i konfiguracja",
+    "explanation": "Adres IP konfiguruje się w trybie konfiguracji interfejsu (config-if)#, a nie w trybie konfiguracji globalnej (config)#."
+  },
+  {
+    "id": 7,
+    "text": "Administrator używa kombinacji klawiszy Ctrl-Shift-6 na przełączniku po wydaniu polecenia ping. Jaki jest cel używania tych naciśnięć klawiszy?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "aby ponownie uruchomić proces pingu"
+      },
+      {
+        "key": "b",
+        "text": "aby przerwać proces pingu"
+      },
+      {
+        "key": "c",
+        "text": "aby przejść do innego trybu konfiguracji"
+      },
+      {
+        "key": "d",
+        "text": "aby umożliwić użytkownikowi wykonanie polecenia"
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "b"
+    ],
+    "topic": "Cisco IOS i konfiguracja",
+    "explanation": "Kombinacja Ctrl-Shift-6 w Cisco IOS przerywa bieżące procesy takie jak ping, traceroute czy wyszukiwanie DNS."
+  },
+  {
+    "id": 8,
+    "text": "Które dwa polecenia można użyć do sprawdzenia, czy rozwiązywanie nazw DNS działa poprawnie na komputerze z Windows? (Wybierz dwa.)",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "nslookup cisco.com"
+      },
+      {
+        "key": "b",
+        "text": "ping cisco.com"
+      },
+      {
+        "key": "c",
+        "text": "ipconfig /flushdns"
+      },
+      {
+        "key": "d",
+        "text": "net cisco.com"
+      },
+      {
+        "key": "e",
+        "text": "nbtstat cisco.com"
+      }
+    ],
+    "selectCount": 2,
+    "correct": [
+      "a",
+      "b"
+    ],
+    "topic": "Usługi sieciowe",
+    "explanation": "Zarówno nslookup, jak i ping z nazwą domenową wymuszają zapytanie DNS i pozwalają sprawdzić rozwiązywanie nazw."
+  },
+  {
+    "id": 9,
+    "text": "Na którym interfejsie przełącznika administrator konfigurowałby adres IP, aby przełącznik mógł być zarządzany zdalnie?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "FastEthernet0/1"
+      },
+      {
+        "key": "b",
+        "text": "VLAN 1"
+      },
+      {
+        "key": "c",
+        "text": "vty 0"
+      },
+      {
+        "key": "d",
+        "text": "Konsola 0"
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "b"
+    ],
+    "topic": "Cisco IOS i konfiguracja",
+    "explanation": "Zdalne zarządzanie przełącznikiem warstwy 2 konfiguruje się na wirtualnym interfejsie SVI, domyślnie VLAN 1."
+  },
+  {
+    "id": 10,
+    "text": "Jaki protokół odpowiada za kontrolę rozmiaru segmentów oraz częstotliwości wymiany segmentów między klientem WWW a serwerem WWW?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "TCP"
+      },
+      {
+        "key": "b",
+        "text": "Własność intelektualna"
+      },
+      {
+        "key": "c",
+        "text": "HTTP"
+      },
+      {
+        "key": "d",
+        "text": "Ethernet"
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "a"
+    ],
+    "topic": "Model OSI i TCP/IP",
+    "explanation": "TCP (warstwa transportowa) odpowiada za segmentację, kontrolę przepływu (rozmiar okna) i niezawodne dostarczanie segmentów."
+  },
+  {
+    "id": 11,
+    "text": "Jaka jest przewaga stosowania protokołu zdefiniowanego przez otwarty standard?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "Firma może monopolizować rynek."
+      },
+      {
+        "key": "b",
+        "text": "Protokół może być uruchamiany tylko na sprzęcie od konkretnego dostawcy."
+      },
+      {
+        "key": "c",
+        "text": "Otwarty protokół standardowy nie jest kontrolowany ani regulowany przez organizacje standaryzacyjne."
+      },
+      {
+        "key": "d",
+        "text": "Zachęca do rywalizacji i sprzyja wyborom."
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "d"
+    ],
+    "topic": "Model OSI i TCP/IP",
+    "explanation": "Otwarte standardy zapobiegają monopolowi jednego producenta, zachęcają do konkurencji i zapewniają interoperacyjność."
+  },
+  {
+    "id": 12,
+    "text": "Jakie są dwie zalety stosowania modelu sieci warstwowej? (Wybierz dwa.)",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "Pomaga w projektowaniu protokołów."
+      },
+      {
+        "key": "b",
+        "text": "Przyspiesza dostarczanie pakietów."
+      },
+      {
+        "key": "c",
+        "text": "Zapobiega to projektantom tworzenia własnego modelu."
+      },
+      {
+        "key": "d",
+        "text": "Zapobiega temu, by technologia w jednej warstwie wpływała na inne."
+      },
+      {
+        "key": "e",
+        "text": "Zapewnia to działanie urządzenia na jednej warstwie na kolejnej, wyższej warstwie."
+      }
+    ],
+    "selectCount": 2,
+    "correct": [
+      "a",
+      "d"
+    ],
+    "topic": "Model OSI i TCP/IP",
+    "explanation": "Model warstwowy ułatwia projektowanie protokołów i izoluje warstwy, dzięki czemu zmiany w jednej nie wpływają na pozostałe."
+  },
+  {
+    "id": 13,
+    "text": "Które dwie warstwy modelu OSI mają taką samą funkcjonalność jak dwie warstwy modelu TCP/IP? (Wybierz dwa.)",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "Łącze danych"
+      },
+      {
+        "key": "b",
+        "text": "Sieć"
+      },
+      {
+        "key": "c",
+        "text": "Fizyczne"
+      },
+      {
+        "key": "d",
+        "text": "Sesja"
+      },
+      {
+        "key": "e",
+        "text": "Transport"
+      }
+    ],
+    "selectCount": 2,
+    "correct": [
+      "b",
+      "e"
+    ],
+    "topic": "Model OSI i TCP/IP",
+    "explanation": "Warstwy Sieci (Network) i Transportu (Transport) w modelu OSI odpowiadają bezpośrednio warstwom Internet i Transport w modelu TCP/IP."
+  },
+  {
+    "id": 14,
+    "text": "Jaka nazwa jest przypisana PDU warstwy transportowej?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "bity"
+      },
+      {
+        "key": "b",
+        "text": "Dane"
+      },
+      {
+        "key": "c",
+        "text": "Rama"
+      },
+      {
+        "key": "d",
+        "text": "pakiet"
+      },
+      {
+        "key": "e",
+        "text": "Segment"
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "e"
+    ],
+    "topic": "Model OSI i TCP/IP",
+    "explanation": "Jednostką danych (PDU) warstwy transportowej jest segment (dla TCP; datagram dla UDP)."
+  },
+  {
+    "id": 15,
+    "text": "Inżynier sieciowy mierzy transfer bitów przez szkielet firmy dla krytycznej aplikacji bazy danych. Inżynier zauważa, że przepustowość sieci wydaje się niższa niż oczekiwana przepustowość. Które trzy czynniki mogą wpływać na różnice w przepustowości? (Wybierz trzy.)",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "ilość ruchu obecnie przechodzącego przez sieć"
+      },
+      {
+        "key": "b",
+        "text": "zaawansowanie metody enkapsulacji zastosowanej do danych"
+      },
+      {
+        "key": "c",
+        "text": "typ ruchu przechodzącego przez sieć"
+      },
+      {
+        "key": "d",
+        "text": "opóźnienia generowane przez liczbę urządzeń sieciowych, przez które przechodzą dane"
+      },
+      {
+        "key": "e",
+        "text": "przepustowość połączenia WAN z Internetem"
+      },
+      {
+        "key": "f",
+        "text": "niezawodność infrastruktury gigabitowej Ethernet szkieletu"
+      }
+    ],
+    "selectCount": 3,
+    "correct": [
+      "a",
+      "c",
+      "d"
+    ],
+    "topic": "Warstwa fizyczna i media",
+    "explanation": "Rzeczywista przepustowość (throughput) zależy od ilości ruchu, jego typu oraz opóźnień wnoszonych przez urządzenia pośredniczące."
+  },
+  {
+    "id": 16,
+    "text": "Administrator sieci rozwiązuje problemy z łącznością na serwerze. Za pomocą testera administrator zauważa, że sygnały generowane przez kartę sieciową serwera są zniekształcone i nieużyteczne. Do której warstwy modelu OSI jest zaliczany błąd?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "Warstwa prezentacji"
+      },
+      {
+        "key": "b",
+        "text": "Warstwa sieciowa"
+      },
+      {
+        "key": "c",
+        "text": "Warstwa fizyczna"
+      },
+      {
+        "key": "d",
+        "text": "Warstwa łącza danych"
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "c"
+    ],
+    "topic": "Warstwa fizyczna i media",
+    "explanation": "Zniekształcenia sygnałów elektrycznych/optycznych należą do warstwy fizycznej (Warstwa 1 modelu OSI)."
+  },
+  {
+    "id": 17,
+    "text": "Jaka jest cecha okablowania UTP?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "Brak ekranowania"
+      },
+      {
+        "key": "b",
+        "text": "Kabel ekranowany"
+      },
+      {
+        "key": "c",
+        "text": "odporność na zagrożenia elektryczne"
+      },
+      {
+        "key": "d",
+        "text": "Pleciona miedziana oplotka lub folia metalowa"
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "a"
+    ],
+    "topic": "Warstwa fizyczna i media",
+    "explanation": "UTP (Unshielded Twisted Pair) to skrętka nieekranowana — nie posiada metalowego ekranu ani oplotu."
+  },
+  {
+    "id": 18,
+    "text": "Jakie są dwie cechy światłowodu? (Wybierz dwa.)",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "Brak wrażliwości na zakłócenia elektromagnetyczne EMI i radiowe RFI."
+      },
+      {
+        "key": "b",
+        "text": "Każda para kabli jest owinięta folią metalową."
+      },
+      {
+        "key": "c",
+        "text": "Łączy technikę ekranowania i skręcania w celu ochrony danych."
+      },
+      {
+        "key": "d",
+        "text": "Zazwyczaj zawiera 4 pary światłowodów."
+      },
+      {
+        "key": "e",
+        "text": "Jest droższe niż okablowanie UTP."
+      }
+    ],
+    "selectCount": 2,
+    "correct": [
+      "a",
+      "e"
+    ],
+    "topic": "Warstwa fizyczna i media",
+    "explanation": "Światłowód przesyła światło, więc jest całkowicie odporny na zakłócenia EMI/RFI, ale jest droższy od kabla UTP."
+  },
+  {
+    "id": 19,
+    "text": "Jaka jest cecha podwarstwy LLC?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "Zapewnia on logiczne adresowanie wymagane, aby identyfikować urządzenie."
+      },
+      {
+        "key": "b",
+        "text": "Zapewnia wyznaczenie danych zgodnie z fizycznymi wymaganiami sygnalizacyjnymi medium."
+      },
+      {
+        "key": "c",
+        "text": "Umieszcza informacje w ramce, umożliwiając wielu protokołom warstwy 3 korzystanie z tego samego interfejsu sieciowego i nośnika."
+      },
+      {
+        "key": "d",
+        "text": "Definiuje procesy programowe, które świadczą usługi dla warstwy fizycznej."
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "c"
+    ],
+    "topic": "Przełączanie i Ethernet",
+    "explanation": "Podwarstwa LLC umieszcza w ramce informacje pozwalające wielu protokołom warstwy 3 (np. IPv4 i IPv6) korzystać z tego samego medium."
+  },
+  {
+    "id": 20,
+    "text": "Zespół sieciowy porównuje fizyczne topologie WAN do łączenia zdalnych lokalizacji z budynkiem siedziby. Która topologia zapewnia wysoką dostępność i łączy niektóre, ale nie wszystkie, odległe lokalizacje?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "Siatka (full mesh)"
+      },
+      {
+        "key": "b",
+        "text": "Siatka częściowa (partial mesh)"
+      },
+      {
+        "key": "c",
+        "text": "Gwiazda"
+      },
+      {
+        "key": "d",
+        "text": "Punkt-punkt"
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "b"
+    ],
+    "topic": "Podstawy sieci",
+    "explanation": "Topologia siatki częściowej (partial mesh) łączy wybrane (nie wszystkie) lokalizacje, dając kompromis między redundancją a kosztem."
+  },
+  {
+    "id": 21,
+    "text": "Jaka metoda jest stosowana do zarządzania dostępem opartym na sporach w sieci bezprzewodowej?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "CSMA/CD"
+      },
+      {
+        "key": "b",
+        "text": "Kolejność priorytetów"
+      },
+      {
+        "key": "c",
+        "text": "CSMA/CA"
+      },
+      {
+        "key": "d",
+        "text": "Przekazywanie tokenów"
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "c"
+    ],
+    "topic": "Warstwa fizyczna i media",
+    "explanation": "Sieci bezprzewodowe Wi-Fi (802.11) używają mechanizmu CSMA/CA (unikanie kolizji)."
+  },
+  {
+    "id": 22,
+    "text": "Jakie są dwa przykłady metody przełączania przeciętego? (Wybierz dwa.)",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "Przełączanie typu store-and-forward"
+      },
+      {
+        "key": "b",
+        "text": "Przewijanie do przodu"
+      },
+      {
+        "key": "c",
+        "text": "Przełączanie CRC"
+      },
+      {
+        "key": "d",
+        "text": "Przełączanie bez fragmentów"
+      },
+      {
+        "key": "e",
+        "text": "Przełączanie QOS"
+      }
+    ],
+    "selectCount": 2,
+    "correct": [
+      "b",
+      "d"
+    ],
+    "topic": "Przełączanie i Ethernet",
+    "explanation": "Przełączanie cut-through ma dwa warianty: Fast-forward (przewijanie do przodu) oraz Fragment-free (bez fragmentów)."
+  },
+  {
+    "id": 23,
+    "text": "Jakie są dwie czynności wykonywane przez przełącznik Cisco? (Wybierz dwa.)",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "budowa tabeli routingowej opartej na pierwszym adresie IP w nagłówku ramki"
+      },
+      {
+        "key": "b",
+        "text": "Używając źródłowych adresów MAC ramek do budowy i utrzymania tabeli adresów MAC"
+      },
+      {
+        "key": "c",
+        "text": "przekazywanie ramek z nieznanymi adresami IP docelowymi do domyślnej bramki"
+      },
+      {
+        "key": "d",
+        "text": "wykorzystując tablicę adresów MAC do przekazywania ramek przez docelowy adres MAC"
+      },
+      {
+        "key": "e",
+        "text": "analiza docelowego adresu MAC w celu dodania nowych wpisów do tabeli adresów MAC"
+      }
+    ],
+    "selectCount": 2,
+    "correct": [
+      "b",
+      "d"
+    ],
+    "topic": "Przełączanie i Ethernet",
+    "explanation": "Przełącznik uczy się adresów z źródłowego MAC ramki, a następnie przekazuje ramkę na podstawie docelowego adresu MAC."
+  },
+  {
+    "id": 24,
+    "text": "Która metoda przekazywania ramek odbiera całą ramkę i wykonuje sprawdzenie CRC, aby wykryć błędy przed przekazaniem ramki?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "Przełączanie przeciętne"
+      },
+      {
+        "key": "b",
+        "text": "Przełączanie typu store-and-forward"
+      },
+      {
+        "key": "c",
+        "text": "Przełączanie bez fragmentów"
+      },
+      {
+        "key": "d",
+        "text": "Przewijanie do przodu"
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "b"
+    ],
+    "topic": "Przełączanie i Ethernet",
+    "explanation": "Store-and-forward buforuje całą ramkę i weryfikuje sumę kontrolną FCS/CRC przed jej wysłaniem."
+  },
+  {
+    "id": 25,
+    "text": "Odniesienie do eksponatu. Jeśli host A wyśle pakiet IP do hosta B, jaki będzie adres docelowy w ramce, gdy opuści host A?",
+    "code": [],
+    "image": "images/diagram-000.png",
+    "options": [
+      {
+        "key": "a",
+        "text": "DD:DD:DD:DD:DD:DD"
+      },
+      {
+        "key": "b",
+        "text": "172.168.10.99"
+      },
+      {
+        "key": "c",
+        "text": "CC:CC:CC:CC:CC:CC"
+      },
+      {
+        "key": "d",
+        "text": "172.168.10.65"
+      },
+      {
+        "key": "e",
+        "text": "BB:BB:BB:BB:BB:BB"
+      },
+      {
+        "key": "f",
+        "text": "AA:AA:AA:AA:AA:AA"
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "e"
+    ],
+    "topic": "Routing i ARP",
+    "explanation": "Host B jest w innej podsieci (/26), więc ramka L2 opuszczająca Host A jest adresowana do bramy domyślnej R2 (MAC: BB:BB:BB:BB:BB:BB)."
+  },
+  {
+    "id": 26,
+    "text": "Jaka jest najbardziej skompresowana reprezentacja adresu IPv6 2001:0000:0000:abcd:0000:0000:0000:0000:0001?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "2001:0:abcd::1"
+      },
+      {
+        "key": "b",
+        "text": "2001:0:0:abcd::1"
+      },
+      {
+        "key": "c",
+        "text": "2001::abcd::1"
+      },
+      {
+        "key": "d",
+        "text": "2001:0000:abcd::1"
+      },
+      {
+        "key": "e",
+        "text": "2001::abcd:0:1"
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "b"
+    ],
+    "topic": "IPv6",
+    "explanation": "Zera wiodące usuwa się w każdym hekstecie, a najdłuższy ciąg samych zer zastępuje się pojedynczym :: — daje to 2001:0:0:abcd::1."
+  },
+  {
+    "id": 27,
+    "text": "Jaki zakres adresów link-local można przypisać interfejsowi obsługującemu IPv6?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "FEC0::/10"
+      },
+      {
+        "key": "b",
+        "text": "FDEE::/7"
+      },
+      {
+        "key": "c",
+        "text": "FE80::/10"
+      },
+      {
+        "key": "d",
+        "text": "FF00::/8"
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "c"
+    ],
+    "topic": "IPv6",
+    "explanation": "Adresy link-local w IPv6 zawsze należą do puli FE80::/10."
+  },
+  {
+    "id": 28,
+    "text": "Które trzy adresy są ważnymi adresami publicznymi? (Wybierz trzy.)",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "198.133.219.17"
+      },
+      {
+        "key": "b",
+        "text": "192.168.1.245"
+      },
+      {
+        "key": "c",
+        "text": "10.15.250.5"
+      },
+      {
+        "key": "d",
+        "text": "128.107.12.117"
+      },
+      {
+        "key": "e",
+        "text": "192.15.301.240"
+      },
+      {
+        "key": "f",
+        "text": "64.104.78.227"
+      }
+    ],
+    "selectCount": 3,
+    "correct": [
+      "a",
+      "d",
+      "f"
+    ],
+    "topic": "Adresacja IPv4 i podsieci",
+    "explanation": "192.168.1.245 i 10.15.250.5 to adresy prywatne, a 192.15.301.240 jest niepoprawny (oktet > 255). Pozostałe trzy są publiczne."
+  },
+  {
+    "id": 29,
+    "text": "Odniesienie do rysunku. Na podstawie wyników, które dwa stwierdzenia dotyczące łączności sieciowej są poprawne? (Wybierz dwa.)",
+    "code": [],
+    "image": "images/diagram-001.png",
+    "options": [
+      {
+        "key": "a",
+        "text": "Łączność między tym urządzeniem a urządzeniem jest dostępna pod numerem 192.168.100.1."
+      },
+      {
+        "key": "b",
+        "text": "Łączność między tymi dwoma hostami umożliwia połączenia wideokonferencyjne."
+      },
+      {
+        "key": "c",
+        "text": "Między tym urządzeniem a urządzeniem znajdują się 4 skoki na 192.168.100.1."
+      },
+      {
+        "key": "d",
+        "text": "Średni czas transmisji między dwoma hostami wynosi 2 milisekundy."
+      }
+    ],
+    "selectCount": 2,
+    "correct": [
+      "a",
+      "c"
+    ],
+    "topic": "Routing i ARP",
+    "explanation": "Wynik 'Trace complete' potwierdza łączność z 192.168.100.1, a przed celem (skok 5) znajdują się 4 urządzenia pośrednie (skoki 1–4)."
+  },
+  {
+    "id": 30,
+    "text": "Jaka jest cecha wirtualnego interfejsu przełącznika (SVI)?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "SVI jest tworzony programowo i wymaga skonfigurowanego adresu IP oraz maski podsieci, aby umożliwić zdalny dostęp do przełącznika."
+      },
+      {
+        "key": "b",
+        "text": "Chociaż jest to interfejs wirtualny, musi mieć fizyczny sprzęt na urządzeniu z nim powiązanym."
+      },
+      {
+        "key": "c",
+        "text": "SVI nie wymagają włączenia polecenia \"no shutdown\"."
+      },
+      {
+        "key": "d",
+        "text": "SVI-je są fabrycznie skonfigurowane na przełącznikach Cisco."
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "a"
+    ],
+    "topic": "Cisco IOS i konfiguracja",
+    "explanation": "SVI to wirtualny interfejs tworzony programowo (np. interface vlan 1), któremu przypisuje się IP i maskę do zdalnego zarządzania."
+  },
+  {
+    "id": 31,
+    "text": "Jaką funkcję pełni naciśnięcie klawisza Tab podczas wprowadzania polecenia w iOS?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "Przerywa obecne polecenie i wraca do trybu konfiguracji."
+      },
+      {
+        "key": "b",
+        "text": "Opuszcza tryb konfiguracji i wraca do trybu użytkownika EXEC."
+      },
+      {
+        "key": "c",
+        "text": "Przesuwa kursor na początek następnej linii."
+      },
+      {
+        "key": "d",
+        "text": "Uzupełnia pozostałą część częściowo wpisanego słowa w polecenie."
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "d"
+    ],
+    "topic": "Cisco IOS i konfiguracja",
+    "explanation": "Klawisz Tab w Cisco IOS automatycznie uzupełnia częściowo wpisane polecenie lub słowo kluczowe."
+  },
+  {
+    "id": 32,
+    "text": "Która warstwa odpowiada za kierowanie wiadomości przez sieć internetwork w modelu TCP/IP?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "Internet"
+      },
+      {
+        "key": "b",
+        "text": "Transport"
+      },
+      {
+        "key": "c",
+        "text": "Dostęp do sieci"
+      },
+      {
+        "key": "d",
+        "text": "Sesja"
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "a"
+    ],
+    "topic": "Model OSI i TCP/IP",
+    "explanation": "W modelu TCP/IP za routing i przesyłanie pakietów między sieciami odpowiada warstwa Internet."
+  },
+  {
+    "id": 33,
+    "text": "Które stwierdzenie dokładnie opisuje proces enkapsulacji TCP/IP, gdy komputer wysyła dane do sieci?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "Dane są przesyłane z warstwy internetowej do warstwy dostępu sieciowego."
+      },
+      {
+        "key": "b",
+        "text": "Pakiety są wysyłane z warstwy dostępu sieciowego do warstwy transportowej."
+      },
+      {
+        "key": "c",
+        "text": "Segmenty są przesyłane z warstwy transportowej do warstwy internetowej."
+      },
+      {
+        "key": "d",
+        "text": "Ramki są przesyłane z warstwy dostępu sieciowego do warstwy internetowej."
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "c"
+    ],
+    "topic": "Model OSI i TCP/IP",
+    "explanation": "Podczas enkapsulacji dane idą w dół stosu: warstwa transportowa tworzy segmenty i przekazuje je do warstwy internetowej (gdzie powstają pakiety)."
+  },
+  {
+    "id": 34,
+    "text": "Jaki unikalny adres jest osadzony w karcie sieciowej Ethernet i używany do komunikacji w sieci Ethernet?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "Adres hosta"
+      },
+      {
+        "key": "b",
+        "text": "Adres IP"
+      },
+      {
+        "key": "c",
+        "text": "Adres MAC"
+      },
+      {
+        "key": "d",
+        "text": "Adres sieciowy"
+      },
+      {
+        "key": "e",
+        "text": "Adres URL"
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "c"
+    ],
+    "topic": "Przełączanie i Ethernet",
+    "explanation": "Adres MAC (fizyczny) jest na stałe zapisany w karcie sieciowej Ethernet (NIC) i służy do komunikacji w sieci LAN."
+  },
+  {
+    "id": 35,
+    "text": "Jaka procedura jest stosowana, aby zmniejszyć wpływ przesłuchu w kablach miedzianych?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "Wymaganie odpowiednich połączeń uziemiających"
+      },
+      {
+        "key": "b",
+        "text": "Skręcanie przeciwległych przewodów obwodu"
+      },
+      {
+        "key": "c",
+        "text": "Owijając wiązkę przewodów metalową osłoną"
+      },
+      {
+        "key": "d",
+        "text": "Projektowanie infrastruktury kablowej tak, aby uniknąć zakłóceń przesłuchowych"
+      },
+      {
+        "key": "e",
+        "text": "Unikanie ostrych zagięć podczas montażu"
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "b"
+    ],
+    "topic": "Warstwa fizyczna i media",
+    "explanation": "Skręcanie par przewodów w kablu miedzianym redukuje przesłuch (crosstalk) dzięki znoszeniu się pól magnetycznych."
+  },
+  {
+    "id": 36,
+    "text": "Podczas procesu enkapsulacji, co dzieje się na warstwie łącza danych dla komputera podłączonego do sieci ethernet?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "Dodany jest adres IP."
+      },
+      {
+        "key": "b",
+        "text": "Dodany jest adres logiczny."
+      },
+      {
+        "key": "c",
+        "text": "Dodaje się adres fizyczny."
+      },
+      {
+        "key": "d",
+        "text": "Dodany jest numer portu procesu."
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "c"
+    ],
+    "topic": "Przełączanie i Ethernet",
+    "explanation": "Warstwa łącza danych dodaje nagłówek ramki z fizycznymi adresami MAC (źródłowym i docelowym)."
+  },
+  {
+    "id": 37,
+    "text": "Która metoda przełączania ma najniższy poziom opóźnień?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "Cut-Through"
+      },
+      {
+        "key": "b",
+        "text": "Store-and-Forward"
+      },
+      {
+        "key": "c",
+        "text": "Fragment-Free"
+      },
+      {
+        "key": "d",
+        "text": "Fast-forward"
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "d"
+    ],
+    "topic": "Przełączanie i Ethernet",
+    "explanation": "Fast-forward (wariant cut-through) daje najniższe opóźnienia, bo zaczyna przesyłać ramkę natychmiast po odczytaniu docelowego MAC."
+  },
+  {
+    "id": 38,
+    "text": "Które dwa polecenia można użyć na hoście Windows do wyświetlania tablicy routingu? (Wybierz dwa.)",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "netstat -s"
+      },
+      {
+        "key": "b",
+        "text": "route print"
+      },
+      {
+        "key": "c",
+        "text": "Pokaż trasę IP"
+      },
+      {
+        "key": "d",
+        "text": "netstat -r"
+      },
+      {
+        "key": "e",
+        "text": "Tracert"
+      }
+    ],
+    "selectCount": 2,
+    "correct": [
+      "b",
+      "d"
+    ],
+    "topic": "Routing i ARP",
+    "explanation": "W systemie Windows tablicę routingu wyświetlają polecenia 'route print' oraz 'netstat -r'."
+  },
+  {
+    "id": 39,
+    "text": "Które dwie funkcje są podstawowymi funkcjami routera? (Wybierz dwa.)",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "Przekierowanie pakietów"
+      },
+      {
+        "key": "b",
+        "text": "Mikrosegmentacja"
+      },
+      {
+        "key": "c",
+        "text": "Rozwiązywanie nazw domen"
+      },
+      {
+        "key": "d",
+        "text": "Wybór ścieżki"
+      },
+      {
+        "key": "e",
+        "text": "Kontrola przepływu"
+      }
+    ],
+    "selectCount": 2,
+    "correct": [
+      "a",
+      "d"
+    ],
+    "topic": "Routing i ARP",
+    "explanation": "Dwie podstawowe funkcje routera to wybór najlepszej ścieżki (path selection) oraz przekazywanie pakietów (packet forwarding)."
+  },
+  {
+    "id": 40,
+    "text": "Czym jest binarna reprezentacja 0xCA?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "10111010"
+      },
+      {
+        "key": "b",
+        "text": "11010101"
+      },
+      {
+        "key": "c",
+        "text": "11001010"
+      },
+      {
+        "key": "d",
+        "text": "11011010"
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "c"
+    ],
+    "topic": "Adresacja IPv4 i podsieci",
+    "explanation": "0xC = 12 = 1100, 0xA = 10 = 1010, więc 0xCA = 11001010."
+  },
+  {
+    "id": 41,
+    "text": "Co najmniej, jaki adres jest wymagany na interfejsach z IPv6?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "link-local"
+      },
+      {
+        "key": "b",
+        "text": "unikalny lokalny"
+      },
+      {
+        "key": "c",
+        "text": "Lokalizacja lokalna"
+      },
+      {
+        "key": "d",
+        "text": "global unicast"
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "a"
+    ],
+    "topic": "IPv6",
+    "explanation": "Każdy interfejs z włączonym IPv6 musi posiadać co najmniej jeden adres link-local (FE80::/10)."
+  },
+  {
+    "id": 42,
+    "text": "Jaka jest funkcja wiadomości HTTP GET?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "aby zażądać strony HTML od serwera WWW"
+      },
+      {
+        "key": "b",
+        "text": "wysyłanie informacji o błędzie z serwera WWW do klienta WWW"
+      },
+      {
+        "key": "c",
+        "text": "przesyłanie treści na serwer WWW z klienta WWW"
+      },
+      {
+        "key": "d",
+        "text": "pobieranie poczty elektronicznej klienta z serwera pocztowego za pomocą portu TCP 110"
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "a"
+    ],
+    "topic": "Usługi sieciowe",
+    "explanation": "Żądanie HTTP GET służy do pobierania zasobów (np. stron HTML) z serwera WWW."
+  },
+  {
+    "id": 43,
+    "text": "Jaki model sieciowy jest stosowany, gdy autor przesyła jeden rozdział na serwer plików wydawcy książek?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "peer-to-peer"
+      },
+      {
+        "key": "b",
+        "text": "Master-slave"
+      },
+      {
+        "key": "c",
+        "text": "Klient/serwer"
+      },
+      {
+        "key": "d",
+        "text": "Punkt-punkt"
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "c"
+    ],
+    "topic": "Podstawy sieci",
+    "explanation": "Przesyłanie pliku na dedykowany serwer plików to klasyczny model klient/serwer."
+  },
+  {
+    "id": 44,
+    "text": "Jaka usługa sieciowa rozwiązuje adres URL wpisany na komputerze do adresu IP serwera docelowego?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "DNS"
+      },
+      {
+        "key": "b",
+        "text": "DHCP"
+      },
+      {
+        "key": "c",
+        "text": "FTP"
+      },
+      {
+        "key": "d",
+        "text": "SNMP"
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "a"
+    ],
+    "topic": "Usługi sieciowe",
+    "explanation": "DNS (Domain Name System) tłumaczy nazwy domenowe / URL na adresy IP."
+  },
+  {
+    "id": 45,
+    "text": "Inżynier sieciowy analizuje raporty z niedawno przeprowadzonego poziomu bazowego sieci. Która sytuacja mogłaby wskazywać na problem z opóźnieniem?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "zmiana przepustowości w zależności od wyjścia interfejsu show"
+      },
+      {
+        "key": "b",
+        "text": "następny skok z traceroute"
+      },
+      {
+        "key": "c",
+        "text": "wydłużenie czasu odpowiedzi pingu między hostami"
+      },
+      {
+        "key": "d",
+        "text": "zmiana ilości pamięci RAM w zależności od wersji programu"
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "c"
+    ],
+    "topic": "Usługi sieciowe",
+    "explanation": "Zwiększony czas odpowiedzi polecenia ping (RTT) bezpośrednio wskazuje na wzrost opóźnień (latency) w sieci."
+  },
+  {
+    "id": 46,
+    "text": "Która funkcja zapory jest używana, aby zapewnić, że pakiety przychodzące do sieci są legalnymi odpowiedziami na żądania inicjowane z wewnętrznych hostów?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "Inspekcja pakietów stanowa (SPI)"
+      },
+      {
+        "key": "b",
+        "text": "Filtrowanie URL"
+      },
+      {
+        "key": "c",
+        "text": "Filtrowanie aplikacji"
+      },
+      {
+        "key": "d",
+        "text": "Filtrowanie pakietów"
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "a"
+    ],
+    "topic": "Bezpieczeństwo",
+    "explanation": "Zapora stanowa (SPI — Stateful Packet Inspection) śledzi aktywne sesje i przepuszcza tylko ruch będący odpowiedzią na żądania wewnętrzne."
+  },
+  {
+    "id": 47,
+    "text": "Jaki jest jeden z dowodów, że komputer z Windows nie otrzymał adresu IPv4 od serwera DHCP?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "Komputer nie może pingować 127.0.0.1."
+      },
+      {
+        "key": "b",
+        "text": "Windows wyświetla komunikat o przemijającym DHCP."
+      },
+      {
+        "key": "c",
+        "text": "Komputer otrzymuje adres IP zaczynający się od 169.254"
+      },
+      {
+        "key": "d",
+        "text": "Komputer nie może pingować innych urządzeń w tej samej sieci z adresami IP w zakresie 169.254.0.0/16."
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "c"
+    ],
+    "topic": "Usługi sieciowe",
+    "explanation": "Gdy host Windows nie otrzyma adresu od DHCP, automatycznie przypisuje sobie adres APIPA z zakresu 169.254.0.0/16."
+  },
+  {
+    "id": 48,
+    "text": "Jakie polecenie może wydać administrator na routerze Cisco, aby wysłać komunikaty debugujące do linii vty?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "monitor terminalny"
+      },
+      {
+        "key": "b",
+        "text": "Konsola logowania"
+      },
+      {
+        "key": "c",
+        "text": "Logowanie buforowane"
+      },
+      {
+        "key": "d",
+        "text": "logowanie synchroniczne"
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "a"
+    ],
+    "topic": "Cisco IOS i konfiguracja",
+    "explanation": "Polecenie 'terminal monitor' włącza wyświetlanie komunikatów logów i debugowania w zdalnej sesji vty (SSH/Telnet)."
+  },
+  {
+    "id": 49,
+    "text": "Jakie są trzy cechy SVI? (Wybierz trzy.)",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "Został zaprojektowany jako protokół bezpieczeństwa chroniący porty przełączników."
+      },
+      {
+        "key": "b",
+        "text": "Nie jest powiązany z żadnym fizycznym interfejsem na przełączniku."
+      },
+      {
+        "key": "c",
+        "text": "Jest to specjalny interfejs, który umożliwia łączność za pomocą różnych typów mediów."
+      },
+      {
+        "key": "d",
+        "text": "Wymagane jest umożliwienie łączności dowolnego urządzenia w dowolnym miejscu."
+      },
+      {
+        "key": "e",
+        "text": "Umożliwia zdalne zarządzanie przełącznikiem."
+      },
+      {
+        "key": "f",
+        "text": "Domyślnie jest powiązany z VLAN1."
+      }
+    ],
+    "selectCount": 3,
+    "correct": [
+      "b",
+      "e",
+      "f"
+    ],
+    "topic": "Cisco IOS i konfiguracja",
+    "explanation": "SVI nie jest powiązany z fizycznym portem, domyślnie istnieje dla VLAN 1 i umożliwia zdalne zarządzanie przełącznikiem."
+  },
+  {
+    "id": 50,
+    "text": "Technik konfiguruje przełącznik za pomocą następujących poleceń. Co konfiguruje technik?",
+    "code": [
+      "SwitchA(config)# interface vlan 1",
+      "SwitchA(config-if)# ip address 192.168.1.1 255.255.255.0",
+      "SwitchA(config-if)# no shutdown"
+    ],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "Dostęp Telnet"
+      },
+      {
+        "key": "b",
+        "text": "SVI"
+      },
+      {
+        "key": "c",
+        "text": "szyfrowanie hasłem"
+      },
+      {
+        "key": "d",
+        "text": "Fizyczny dostęp do portów przełączników"
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "b"
+    ],
+    "topic": "Cisco IOS i konfiguracja",
+    "explanation": "Konfiguracja adresu IP i włączenie 'interface vlan 1' tworzy/aktywuje wirtualny interfejs przełącznika (SVI)."
+  },
+  {
+    "id": 51,
+    "text": "W komunikacji komputerowej, jaki jest cel kodowania wiadomości?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "aby przekształcić informacje w odpowiednią formę do transmisji"
+      },
+      {
+        "key": "b",
+        "text": "interpretować informacje"
+      },
+      {
+        "key": "c",
+        "text": "Do rozbicia dużych wiadomości na mniejsze ramki"
+      },
+      {
+        "key": "d",
+        "text": "negocjować właściwy moment dla skutecznej komunikacji"
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "a"
+    ],
+    "topic": "Model OSI i TCP/IP",
+    "explanation": "Kodowanie (encoding) przekształca bity w sygnały odpowiednie dla medium transmisyjnego (elektryczne, świetlne, radiowe)."
+  },
+  {
+    "id": 52,
+    "text": "Jaka jest cecha wiadomości multicastowych?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "Są one wysyłane do wybranej grupy gospodarzy."
+      },
+      {
+        "key": "b",
+        "text": "Muszą być uznane."
+      },
+      {
+        "key": "c",
+        "text": "Są wysyłane do jednego celu."
+      },
+      {
+        "key": "d",
+        "text": "Są one przesyłane do wszystkich hostów w sieci."
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "a"
+    ],
+    "topic": "Adresacja IPv4 i podsieci",
+    "explanation": "Multicast (grupowy) wysyła jedną wiadomość do wybranej grupy zainteresowanych hostów."
+  },
+  {
+    "id": 53,
+    "text": "Duża korporacja zmodyfikowała swoją sieć, umożliwiając użytkownikom dostęp do zasobów sieciowych z ich osobistych laptopów i smartfonów. Jaki trend sieciowy to opisuje?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "Przynieś własne urządzenie"
+      },
+      {
+        "key": "b",
+        "text": "Wideokonferencje"
+      },
+      {
+        "key": "c",
+        "text": "Współpraca online"
+      },
+      {
+        "key": "d",
+        "text": "Chmura obliczeniowa"
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "a"
+    ],
+    "topic": "Podstawy sieci",
+    "explanation": "BYOD (Bring Your Own Device — przynieś własne urządzenie) to trend polegający na korzystaniu z prywatnych urządzeń w sieci firmowej."
+  },
+  {
+    "id": 54,
+    "text": "Prawda czy fałsz. Dedykowany serwer nie jest potrzebny przy wdrażaniu sieci peer-to-peer.",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "prawda"
+      },
+      {
+        "key": "b",
+        "text": "fałszywe"
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "a"
+    ],
+    "topic": "Podstawy sieci",
+    "explanation": "Prawda — w sieci peer-to-peer (P2P) każdy host może pełnić rolę zarówno klienta, jak i serwera, bez dedykowanego serwera."
+  },
+  {
+    "id": 55,
+    "text": "Jaka jest funkcja warstwy łącza danych?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "zapewnia formatowanie danych"
+      },
+      {
+        "key": "b",
+        "text": "umożliwia wymianę danych za pośrednictwem wspólnego lokalnego medium"
+      },
+      {
+        "key": "c",
+        "text": "zapewnia end-to-end dostarczanie danych między hostami"
+      },
+      {
+        "key": "d",
+        "text": "zapewnia przekazywanie danych między dwoma aplikacjami"
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "b"
+    ],
+    "topic": "Model OSI i TCP/IP",
+    "explanation": "Warstwa łącza danych (L2) odpowiada za wymianę ramek między węzłami we wspólnym lokalnym medium."
+  },
+  {
+    "id": 56,
+    "text": "Odniesienie do rysunku. Z którego miejsca ten router ładował IOS?",
+    "code": [],
+    "image": "images/diagram-002.png",
+    "options": [
+      {
+        "key": "a",
+        "text": "Pamięć flash"
+      },
+      {
+        "key": "b",
+        "text": "NVRAM?"
+      },
+      {
+        "key": "c",
+        "text": "RAM"
+      },
+      {
+        "key": "d",
+        "text": "ROM"
+      },
+      {
+        "key": "e",
+        "text": "Serwer TFTP?"
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "a"
+    ],
+    "topic": "Cisco IOS i konfiguracja",
+    "explanation": "W wyniku 'show version' widnieje: System image file is \"flash:c1841-advipservicesk9-mz.124-15.T1.bin\" — obraz załadowano z pamięci flash."
+  },
+  {
+    "id": 57,
+    "text": "Odniesienie do rysunku. Które działanie zakończy się sukcesem?",
+    "code": [],
+    "image": "images/diagram-003.png",
+    "options": [
+      {
+        "key": "a",
+        "text": "PC1 can send a ping to 192.168.1.1?."
+      },
+      {
+        "key": "b",
+        "text": "PC1 can send a ping to 192.168.1.254?."
+      },
+      {
+        "key": "c",
+        "text": "PC2 can send a ping to 192.168.1.1."
+      },
+      {
+        "key": "d",
+        "text": "PC2 can send a ping to 192.168.1.254?."
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "c"
+    ],
+    "topic": "Routing i ARP",
+    "explanation": "PC2 (192.168.1.2/24) i interfejs VLAN1 przełącznika (192.168.1.1/24) są w tej samej podsieci, więc ping zakończy się sukcesem. PC1 jest w innej podsieci bez routera."
+  },
+  {
+    "id": 58,
+    "text": "Który adres IPv4 można pingować, aby przetestować wewnętrzną operację TCP/IP hosta?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "0.0.0.0"
+      },
+      {
+        "key": "b",
+        "text": "0.0.0.1"
+      },
+      {
+        "key": "c",
+        "text": "127.0.0.1"
+      },
+      {
+        "key": "d",
+        "text": "192.168.1.1"
+      },
+      {
+        "key": "e",
+        "text": "255.255.255.255"
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "c"
+    ],
+    "topic": "Adresacja IPv4 i podsieci",
+    "explanation": "127.0.0.1 to adres pętli zwrotnej (loopback) służący do testowania lokalnego stosu TCP/IP."
+  },
+  {
+    "id": 59,
+    "text": "Jakie trzy protokoły warstwy aplikacji są częścią pakietu protokołów TCP/IP? (Wybierz trzy.)",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "ARP"
+      },
+      {
+        "key": "b",
+        "text": "DHCP"
+      },
+      {
+        "key": "c",
+        "text": "DNS"
+      },
+      {
+        "key": "d",
+        "text": "FTP"
+      },
+      {
+        "key": "e",
+        "text": "NAT"
+      },
+      {
+        "key": "f",
+        "text": "PPP"
+      }
+    ],
+    "selectCount": 3,
+    "correct": [
+      "b",
+      "c",
+      "d"
+    ],
+    "topic": "Model OSI i TCP/IP",
+    "explanation": "DHCP, DNS i FTP działają w warstwie aplikacji. ARP i PPP to warstwa dostępu/łącza, a NAT działa na warstwie sieciowej/transportowej."
+  },
+  {
+    "id": 60,
+    "text": "Które dwa protokoły działają na warstwie internetowej? (Wybierz dwa)",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "ARP"
+      },
+      {
+        "key": "b",
+        "text": "BOOTP"
+      },
+      {
+        "key": "c",
+        "text": "ICMP"
+      },
+      {
+        "key": "d",
+        "text": "IP"
+      },
+      {
+        "key": "e",
+        "text": "PPP"
+      }
+    ],
+    "selectCount": 2,
+    "correct": [
+      "c",
+      "d"
+    ],
+    "topic": "Model OSI i TCP/IP",
+    "explanation": "IP oraz ICMP to protokoły warstwy internetowej (warstwy 3)."
+  },
+  {
+    "id": 61,
+    "text": "Który adres na komputerze nie zmienia się, nawet jeśli komputer zostanie przeniesiony do innej sieci?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "Adres IP"
+      },
+      {
+        "key": "b",
+        "text": "Domyślny adres bramy"
+      },
+      {
+        "key": "c",
+        "text": "Adres MAC"
+      },
+      {
+        "key": "d",
+        "text": "Adres logiczny"
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "c"
+    ],
+    "topic": "Przełączanie i Ethernet",
+    "explanation": "Adres MAC jest przypisany sprzętowo do karty sieciowej i nie zmienia się przy zmianie sieci (w przeciwieństwie do IP i bramy)."
+  },
+  {
+    "id": 62,
+    "text": "Jaki protokół służy do wykrywania fizycznego adresu z znanego adresu logicznego i jakiego typu wiadomości używa?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "ARP, multicast"
+      },
+      {
+        "key": "b",
+        "text": "DNS, unicast"
+      },
+      {
+        "key": "c",
+        "text": "DNS, nadawanie"
+      },
+      {
+        "key": "d",
+        "text": "ARP, emisja"
+      },
+      {
+        "key": "e",
+        "text": "PING, multicast"
+      },
+      {
+        "key": "f",
+        "text": "PING, nadawanie"
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "d"
+    ],
+    "topic": "Routing i ARP",
+    "explanation": "Protokół ARP tłumaczy znany adres IP (logiczny) na MAC (fizyczny), wysyłając żądanie rozgłoszeniowe (broadcast / emisja)."
+  },
+  {
+    "id": 63,
+    "text": "Co się stanie, jeśli domyślny adres bramy zostanie nieprawidłowo skonfigurowany na hoście?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "Host nie może komunikować się z innymi hostami w sieci lokalnej."
+      },
+      {
+        "key": "b",
+        "text": "Przełącznik nie przekieruje pakietów inicjowanych przez hosta."
+      },
+      {
+        "key": "c",
+        "text": "Host będzie musiał użyć ARP, aby określić poprawny adres domyślnej bramy."
+      },
+      {
+        "key": "d",
+        "text": "Host nie może komunikować się z hostami w innych sieciach."
+      },
+      {
+        "key": "e",
+        "text": "Ping od hosta do 127.0.0.1 nie byłby skuteczny."
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "d"
+    ],
+    "topic": "Routing i ARP",
+    "explanation": "Błędna brama domyślna uniemożliwia komunikację z hostami w innych sieciach, ale komunikacja w lokalnej sieci LAN nadal działa."
+  },
+  {
+    "id": 64,
+    "text": "Jaka jest ważna funkcja warstwy fizycznej modelu OSI?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "Akceptuje klatki z nośników fizycznych."
+      },
+      {
+        "key": "b",
+        "text": "Kapsułkuje dane z wyższej warstwy w ramkach."
+      },
+      {
+        "key": "c",
+        "text": "Definiuje metodę dostępu do nośnika realizowaną przez interfejs sprzętowy."
+      },
+      {
+        "key": "d",
+        "text": "Koduje ramki na sygnały elektryczne, optyczne lub fale radiowe."
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "d"
+    ],
+    "topic": "Warstwa fizyczna i media",
+    "explanation": "Warstwa fizyczna koduje bity ramki na sygnały elektryczne, optyczne lub fale radiowe przesyłane przez medium."
+  },
+  {
+    "id": 65,
+    "text": "Które dwa stwierdzenia opisują cechy okablowania światłowodowego? (Wybierz dwa.)",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "Przewody światłowodowe nie przewodzą prądu."
+      },
+      {
+        "key": "b",
+        "text": "Okablowanie światłowodowe ma duże straty sygnału."
+      },
+      {
+        "key": "c",
+        "text": "Kabli światłowodowe są przede wszystkim wykorzystywane jako okablowanie szkieletowe."
+      },
+      {
+        "key": "d",
+        "text": "Wielotrybowe okablowanie światłowodowe przesyła sygnały z wielu urządzeń nadawczych."
+      },
+      {
+        "key": "e",
+        "text": "Okablowanie światłowodowe wykorzystuje diody LED do jedno-trybowych kabin oraz technologię laserową do kabli wielomodowych."
+      }
+    ],
+    "selectCount": 2,
+    "correct": [
+      "a",
+      "c"
+    ],
+    "topic": "Warstwa fizyczna i media",
+    "explanation": "Światłowód nie przewodzi prądu (włókno szklane/plastikowe) i ze względu na duże zasięgi oraz pasmo służy głównie jako okablowanie szkieletowe."
+  },
+  {
+    "id": 66,
+    "text": "Czym różni się przełącznik warstwy 3 od przełącznika warstwy 2?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "Przełącznik warstwy 3 obsługuje VLAN-y, natomiast przełącznik warstwy 2 nie."
+      },
+      {
+        "key": "b",
+        "text": "Adres IP może być przypisany fizycznemu portowi przełącznika warstwy 3. Jednak nie jest to obsługiwane w przełącznikach warstwy 2."
+      },
+      {
+        "key": "c",
+        "text": "Przełącznik warstwy 3 utrzymuje tabelę adresów IP zamiast tabeli adresów MAC."
+      },
+      {
+        "key": "d",
+        "text": "Przełącznik warstwy 3 uczy adresów MAC powiązanych z każdym z jego portów. Jednak przełącznik warstwy 2 tego nie robi."
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "b"
+    ],
+    "topic": "Przełączanie i Ethernet",
+    "explanation": "Przełącznik warstwy 3 potrafi działać jak router — jego fizycznym portom (routed ports) można przypisywać adresy IP."
+  },
+  {
+    "id": 67,
+    "text": "Która technologia zapewnia rozwiązanie problemu wyczerpywania adresów IPv4, pozwalając wielu urządzeniom dzielić jeden publiczny adres IP?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "ARP"
+      },
+      {
+        "key": "b",
+        "text": "DNS"
+      },
+      {
+        "key": "c",
+        "text": "NAT"
+      },
+      {
+        "key": "d",
+        "text": "SMB"
+      },
+      {
+        "key": "e",
+        "text": "DHCP"
+      },
+      {
+        "key": "f",
+        "text": "HTTP"
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "c"
+    ],
+    "topic": "Adresacja IPv4 i podsieci",
+    "explanation": "NAT (a w szczególności PAT/overload) pozwala wielu hostom z prywatnymi IP współdzielić jeden publiczny adres IPv4."
+  },
+  {
+    "id": 68,
+    "text": "Odniesienie do eksponatu. Rozważmy konfigurację adresów IP pokazaną na PC1. Jaki jest opis domyślnego adresu bramy?",
+    "code": [],
+    "image": "images/diagram-004.png",
+    "options": [
+      {
+        "key": "a",
+        "text": "To adres IP interfejsu Router1 łączy firmę z Internetem."
+      },
+      {
+        "key": "b",
+        "text": "To adres IP interfejsu Router1 łączy LAN PC1 z Router1."
+      },
+      {
+        "key": "c",
+        "text": "To adres IP Switch1 łączy PC1 z innymi urządzeniami w tej samej sieci LAN."
+      },
+      {
+        "key": "d",
+        "text": "Jest to adres IP urządzenia sieciowego ISP znajdującego się w chmurze."
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "b"
+    ],
+    "topic": "Routing i ARP",
+    "explanation": "Domyślna brama PC1 (192.168.1.254) to adres IP interfejsu Router1 podłączonego do tej samej sieci LAN co PC1."
+  },
+  {
+    "id": 69,
+    "text": "Do której grupy portów TCP należy port 414?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "Dobrze znany"
+      },
+      {
+        "key": "b",
+        "text": "Prywatny lub dynamiczny"
+      },
+      {
+        "key": "c",
+        "text": "Publiczny"
+      },
+      {
+        "key": "d",
+        "text": "Zarejestrowany"
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "a"
+    ],
+    "topic": "Usługi sieciowe",
+    "explanation": "Porty z zakresu 0–1023 to porty dobrze znane (well-known ports)."
+  },
+  {
+    "id": 70,
+    "text": "Które dwa stwierdzenia poprawnie opisują typ pamięci routera i jego zawartość? (Wybierz dwa.)",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "ROM jest nieulotny i zawiera podstawowe oprogramowanie diagnostyczne."
+      },
+      {
+        "key": "b",
+        "text": "FLASH jest nieulotny i zawiera ograniczoną część systemu iOS."
+      },
+      {
+        "key": "c",
+        "text": "ROM jest nieulotny i przechowuje działający iOS."
+      },
+      {
+        "key": "d",
+        "text": "RAM jest zmienna i przechowuje tablicę routingu IP."
+      },
+      {
+        "key": "e",
+        "text": "NVRAM jest nieulotny i przechowuje inne pliki systemowe."
+      }
+    ],
+    "selectCount": 2,
+    "correct": [
+      "a",
+      "d"
+    ],
+    "topic": "Cisco IOS i konfiguracja",
+    "explanation": "ROM jest nieulotny i zawiera kod POST/bootstrap; RAM jest ulotny i przechowuje m.in. działającą konfigurację oraz tablicę routingu."
+  },
+  {
+    "id": 71,
+    "text": "W jakiej domyślnej kolejności router będzie szukał informacji o konfiguracji startowej?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "NVRAM, RAM, TFTP"
+      },
+      {
+        "key": "b",
+        "text": "NVRAM, TFTP, tryb konfiguracji"
+      },
+      {
+        "key": "c",
+        "text": "Tryb konfiguracji, NVRAM, TFTP"
+      },
+      {
+        "key": "d",
+        "text": "TFTP, ROM, NVRAM"
+      },
+      {
+        "key": "e",
+        "text": "Flash, ROM, tryb konfiguracji"
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "b"
+    ],
+    "topic": "Cisco IOS i konfiguracja",
+    "explanation": "Router domyślnie szuka pliku startup-config w NVRAM, następnie na serwerze TFTP, a przy ich braku uruchamia tryb konfiguracji (setup mode)."
+  },
+  {
+    "id": 72,
+    "text": "Które trzy adresy IP są prywatne? (Wybierz trzy.)",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "10.172.168.1"
+      },
+      {
+        "key": "b",
+        "text": "172.32.5.2"
+      },
+      {
+        "key": "c",
+        "text": "192.167.10.10"
+      },
+      {
+        "key": "d",
+        "text": "172.20.4.4"
+      },
+      {
+        "key": "e",
+        "text": "192.168.5.254"
+      },
+      {
+        "key": "f",
+        "text": "224.6.6.6"
+      }
+    ],
+    "selectCount": 3,
+    "correct": [
+      "a",
+      "d",
+      "e"
+    ],
+    "topic": "Adresacja IPv4 i podsieci",
+    "explanation": "Zakresy prywatne RFC 1918 to 10.0.0.0/8, 172.16.0.0/12 (172.16–172.31) oraz 192.168.0.0/16. 172.32.x.x i 192.167.x.x są publiczne, a 224.x.x.x to multicast."
+  },
+  {
+    "id": 73,
+    "text": "Ile bitów składa się z pojedynczego IPv6 hextet :10CD:?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "4"
+      },
+      {
+        "key": "b",
+        "text": "8"
+      },
+      {
+        "key": "c",
+        "text": "16"
+      },
+      {
+        "key": "d",
+        "text": "32"
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "c"
+    ],
+    "topic": "IPv6",
+    "explanation": "Każdy hekstet IPv6 składa się z 4 cyfr szesnastkowych (4 × 4 bity = 16 bitów)."
+  },
+  {
+    "id": 74,
+    "text": "Jaki jest efekt konfiguracji polecenia routing unicast ipv6 na routerze?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "przypisanie routera do grupy multicast wszystkich węzłów"
+      },
+      {
+        "key": "b",
+        "text": "aby włączyć router jako router IPv6"
+      },
+      {
+        "key": "c",
+        "text": "aby umożliwić jedynie pakiety unicast na routerze"
+      },
+      {
+        "key": "d",
+        "text": "aby zapobiec dołączeniu routera do grupy multicast wszystkich routerów"
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "b"
+    ],
+    "topic": "IPv6",
+    "explanation": "Polecenie 'ipv6 unicast-routing' globalnie włącza routing IPv6 na routerze Cisco."
+  },
+  {
+    "id": 75,
+    "text": "Która grupa adresów IPv6 nie może być przypisana jako adres źródłowy hosta?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "FEC0::/10?"
+      },
+      {
+        "key": "b",
+        "text": "FDFF::/7?"
+      },
+      {
+        "key": "c",
+        "text": "FEBF::/10?"
+      },
+      {
+        "key": "d",
+        "text": "FF00::/8"
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "d"
+    ],
+    "topic": "IPv6",
+    "explanation": "FF00::/8 to adresy multicastowe — mogą być wyłącznie adresem docelowym, nigdy źródłowym."
+  },
+  {
+    "id": 76,
+    "text": "Jaki jest cel wiadomości ICMP?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "informowanie routerów o zmianach topologii sieci"
+      },
+      {
+        "key": "b",
+        "text": "aby zapewnić dostarczenie pakietu IP"
+      },
+      {
+        "key": "c",
+        "text": "aby dostarczać informacji zwrotnej o transmisjach pakietów IP"
+      },
+      {
+        "key": "d",
+        "text": "aby monitorować proces przenoszenia nazwy domeny na adres IP"
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "c"
+    ],
+    "topic": "Routing i ARP",
+    "explanation": "ICMP służy do raportowania błędów i dostarczania informacji zwrotnych o problemach z dostarczaniem pakietów IP."
+  },
+  {
+    "id": 77,
+    "text": "Kiedy łącze dial-up służy do połączenia z dostawcą internetu?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "gdy telefon komórkowy świadczy usługę"
+      },
+      {
+        "key": "b",
+        "text": "gdy szybkie połączenie jest dostępne przez sieć telewizji kablowej"
+      },
+      {
+        "key": "c",
+        "text": "gdy używana jest antena satelitarna"
+      },
+      {
+        "key": "d",
+        "text": "gdy używana jest zwykła linia telefoniczna"
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "d"
+    ],
+    "topic": "Podstawy sieci",
+    "explanation": "Łącze dial-up (wdzwaniane) wykorzystuje modem i standardową analogową linię telefoniczną."
+  },
+  {
+    "id": 78,
+    "text": "Technik używa polecenia ping 127.0.0.1. Co jest technik testującego?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "stos TCP/IP na hoście sieciowym"
+      },
+      {
+        "key": "b",
+        "text": "łączność między dwoma sąsiadującymi urządzeniami Cisco"
+      },
+      {
+        "key": "c",
+        "text": "łączność między komputerem PC a domyślną bramą"
+      },
+      {
+        "key": "d",
+        "text": "łączność między dwoma komputerami w tej samej sieci"
+      },
+      {
+        "key": "e",
+        "text": "fizyczna łączność konkretnego komputera PC i sieci"
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "a"
+    ],
+    "topic": "Adresacja IPv4 i podsieci",
+    "explanation": "Pingowanie adresu pętli zwrotnej 127.0.0.1 weryfikuje poprawne działanie lokalnego stosu TCP/IP."
+  },
+  {
+    "id": 79,
+    "text": "Firma ma adres sieciowy 192.168.1.64 z maską podsieci 255.255.255.192. Firma chce stworzyć dwie podsieci, które będą zawierać odpowiednio 10 i 18 hostów. Które dwie sieci mogłyby to osiągnąć? (Wybierz dwa.)",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "192.168.1.16/28"
+      },
+      {
+        "key": "b",
+        "text": "192.168.1.64/27"
+      },
+      {
+        "key": "c",
+        "text": "192.168.1.128/27"
+      },
+      {
+        "key": "d",
+        "text": "192.168.1.96/28"
+      },
+      {
+        "key": "e",
+        "text": "192.168.1.192/28"
+      }
+    ],
+    "selectCount": 2,
+    "correct": [
+      "b",
+      "d"
+    ],
+    "topic": "Adresacja IPv4 i podsieci",
+    "explanation": "Z bloku 192.168.1.64/26 (.64–.127): 18 hostów wymaga /27 (192.168.1.64/27 -> .64–.95, 30 hostów), a 10 hostów wymaga /28 (192.168.1.96/28 -> .96–.111, 14 hostów)."
+  },
+  {
+    "id": 80,
+    "text": "W sieci używającej IPv4, jaki prefiks najlepiej pasowałby do podsieci zawierającej 100 hostów?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "/23"
+      },
+      {
+        "key": "b",
+        "text": "/24"
+      },
+      {
+        "key": "c",
+        "text": "/25"
+      },
+      {
+        "key": "d",
+        "text": "/26"
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "c"
+    ],
+    "topic": "Adresacja IPv4 i podsieci",
+    "explanation": "Dla 100 hostów potrzeba 7 bitów hosta (2^7 - 2 = 126 hostów), czyli 32 - 7 = /25."
+  },
+  {
+    "id": 81,
+    "text": "Dlaczego administrator sieci miałby korzystać z narzędzia tracert?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "aby określić aktywne połączenia TCP na komputerze PC"
+      },
+      {
+        "key": "b",
+        "text": "aby sprawdzić informacje o nazwie DNS na serwerze DNS"
+      },
+      {
+        "key": "c",
+        "text": "aby zidentyfikować, gdzie pakiet został utracony lub opóźniony w sieci"
+      },
+      {
+        "key": "d",
+        "text": "aby wyświetlić adres IP, domyślną bramę oraz adres serwera DNS dla komputera PC"
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "c"
+    ],
+    "topic": "Routing i ARP",
+    "explanation": "Narzędzie tracert wyświetla kolejne przeskoki (routery) na trasie i wskazuje miejsce utraty lub dużego opóźnienia pakietów."
+  },
+  {
+    "id": 82,
+    "text": "Który adres docelowy jest używany w ramce żądania ARP?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "0.0.0.0"
+      },
+      {
+        "key": "b",
+        "text": "255.255.255.255"
+      },
+      {
+        "key": "c",
+        "text": "FFFF. FFFF. FFFF"
+      },
+      {
+        "key": "d",
+        "text": "127.0.0.1"
+      },
+      {
+        "key": "e",
+        "text": "01-00-5E-00-AA-23"
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "c"
+    ],
+    "topic": "Routing i ARP",
+    "explanation": "Żądanie ARP jest ramką rozgłoszeniową warstwy 2 wysyłaną na docelowy adres MAC FF:FF:FF:FF:FF:FF (FFFF.FFFF.FFFF)."
+  },
+  {
+    "id": 83,
+    "text": "Czym jest funkcja auto-MDIX na przełączniku?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "automatyczna konfiguracja interfejsu dla pracy 10/100/1000 Mb/s"
+      },
+      {
+        "key": "b",
+        "text": "automatyczna konfiguracja interfejsu dla połączenia ethernetowego bezpośredniego lub crossover"
+      },
+      {
+        "key": "c",
+        "text": "automatyczna konfiguracja pracy pełnodupleksowej przez pojedynczy kabel miedziany lub optyczny Ethernet"
+      },
+      {
+        "key": "d",
+        "text": "możliwość włączania lub wyłączania interfejsu przełącznika odpowiednio, jeśli wykryje się aktywne połączenie"
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "b"
+    ],
+    "topic": "Warstwa fizyczna i media",
+    "explanation": "Auto-MDIX automatycznie wykrywa typ podłączonego kabla (prosty lub krosowany) i odpowiednio dostosowuje linie Tx/Rx."
+  },
+  {
+    "id": 84,
+    "text": "Jakie są dwa główne elementy Cisco Express Forwarding (CEF)? (Wybierz dwa.)",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "Tabele sąsiedztwa (Adjacency Table)"
+      },
+      {
+        "key": "b",
+        "text": "Tabele adresowe MAC"
+      },
+      {
+        "key": "c",
+        "text": "Tabele trasowania"
+      },
+      {
+        "key": "d",
+        "text": "Tabele ARP"
+      },
+      {
+        "key": "e",
+        "text": "Baza informacji przekazywania (FIB)"
+      }
+    ],
+    "selectCount": 2,
+    "correct": [
+      "a",
+      "e"
+    ],
+    "topic": "Routing i ARP",
+    "explanation": "Dwa główne komponenty CEF to FIB (Forwarding Information Base) oraz tabela sąsiedztwa (Adjacency Table)."
+  },
+  {
+    "id": 85,
+    "text": "Jaki jest adres podsieci dla adresu 2001:DB8:BC15:A:12AB::1/64?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "2001:DB8:BC15::0"
+      },
+      {
+        "key": "b",
+        "text": "2001:DB8:BC15:A::0"
+      },
+      {
+        "key": "c",
+        "text": "2001:DB8:BC15:A:1::1"
+      },
+      {
+        "key": "d",
+        "text": "2001:DB8:BC15:A:12::0"
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "b"
+    ],
+    "topic": "IPv6",
+    "explanation": "Przy prefiksie /64 adres sieci tworzą pierwsze 4 hekstety (64 bity), a reszta jest wyzerowana: 2001:DB8:BC15:A::0."
+  },
+  {
+    "id": 86,
+    "text": "Jaki jest cel funkcji uwierzytelniania bezpieczeństwa sieciowego?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "wymagać od użytkowników udowodnienia, kim są"
+      },
+      {
+        "key": "b",
+        "text": "aby określić, do jakich zasobów użytkownik ma dostęp"
+      },
+      {
+        "key": "c",
+        "text": "Aby śledzić działania użytkownika"
+      },
+      {
+        "key": "d",
+        "text": "aby dostarczać pytania wyzwań i odpowiedzi"
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "a"
+    ],
+    "topic": "Bezpieczeństwo",
+    "explanation": "Uwierzytelnianie (Authentication w AAA) weryfikuje tożsamość użytkownika — wymaga udowodnienia, kim jest."
+  },
+  {
+    "id": 87,
+    "text": "Jaki typ bezpieczeństwa bezprzewodowego wykorzystuje dynamiczne klucze szyfrowania za każdym razem, gdy klient łączy się z punktem dostępowym?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "EAP"
+      },
+      {
+        "key": "b",
+        "text": "PSK"
+      },
+      {
+        "key": "c",
+        "text": "WEP"
+      },
+      {
+        "key": "d",
+        "text": "WPA"
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "d"
+    ],
+    "topic": "Bezpieczeństwo",
+    "explanation": "WPA (Wi-Fi Protected Access) dynamicznie generuje nowe klucze szyfrowania przy każdej sesji połączenia klienta."
+  },
+  {
+    "id": 88,
+    "text": "Które pole w nagłówku pakietu IPv4 zazwyczaj pozostaje takie samo podczas transmisji?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "Długość pakietu"
+      },
+      {
+        "key": "b",
+        "text": "Adres docelowy"
+      },
+      {
+        "key": "c",
+        "text": "Flaga"
+      },
+      {
+        "key": "d",
+        "text": "Time-to-Live"
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "b"
+    ],
+    "topic": "Routing i ARP",
+    "explanation": "Adres docelowy IPv4 pozostaje niezmienny podczas całej drogi (bez NAT), natomiast TTL maleje o 1 na każdym routerze."
+  },
+  {
+    "id": 89,
+    "text": "Odniesienie do eksponatu. Jaka jest maksymalna wartość TIL używana do dotarcia do www.cisco.com docelowego?",
+    "code": [],
+    "image": "images/diagram-005.png",
+    "options": [
+      {
+        "key": "a",
+        "text": "11"
+      },
+      {
+        "key": "b",
+        "text": "12"
+      },
+      {
+        "key": "c",
+        "text": "13"
+      },
+      {
+        "key": "d",
+        "text": "14"
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "c"
+    ],
+    "topic": "Routing i ARP",
+    "explanation": "Tracert zwiększa TTL o 1 przy każdym kolejnym skoku. Cel osiągnięto w 13. skoku, więc maksymalne użyte TTL wyniosło 13."
+  },
+  {
+    "id": 90,
+    "text": "Które stwierdzenie jest prawdziwe dotyczące działania DHCP?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "Gdy urządzenie skonfigurowane do korzystania z DHCP uruchamia się, klient wysyła wiadomość DHCPDISCOVER, aby zidentyfikować dostępne serwery DHCP w sieci."
+      },
+      {
+        "key": "b",
+        "text": "Klient musi poczekać na wygaśnięcie umowy najmu, zanim wyśle kolejną wiadomość DHCPREOUEST."
+      },
+      {
+        "key": "c",
+        "text": "Wiadomość DHCPDISCOVER zawiera adres IP i subnet mask, który należy przypisać, adres IP serwera DNS oraz adres IP domyślnej bramy."
+      },
+      {
+        "key": "d",
+        "text": "Jeśli klient otrzyma kilka wiadomości DHCPOFFER od różnych serwerów, wysyła jednorazową wiadomość DHCPREOUEST do serwera, z którego wybierze informacje IP."
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "a"
+    ],
+    "topic": "Usługi sieciowe",
+    "explanation": "Proces DORA zaczyna się od rozgłoszenia DHCPDISCOVER przez klienta w celu znalezienia serwerów DHCP."
+  },
+  {
+    "id": 91,
+    "text": "Jaki rodzaj zabezpieczeń bezprzewodowych jest łatwo naruszony?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "EAP"
+      },
+      {
+        "key": "b",
+        "text": "PSK"
+      },
+      {
+        "key": "c",
+        "text": "WEP"
+      },
+      {
+        "key": "d",
+        "text": "WPA"
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "c"
+    ],
+    "topic": "Bezpieczeństwo",
+    "explanation": "WEP jest przestarzałym standardem ze słabym, statycznym kluczem i można go bardzo łatwo złamać."
+  },
+  {
+    "id": 92,
+    "text": "Router uruchamia się i wchodzi w tryb konfiguracji. Jaki jest powód tego stanu?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "Obraz IOS jest uszkodzony."
+      },
+      {
+        "key": "b",
+        "text": "Cisco IOS brakuje w pamięci flash."
+      },
+      {
+        "key": "c",
+        "text": "Pliku konfiguracyjnego brakuje w pamięci NVRAM."
+      },
+      {
+        "key": "d",
+        "text": "Proces POST wykrył awarię sprzętową."
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "c"
+    ],
+    "topic": "Cisco IOS i konfiguracja",
+    "explanation": "Jeśli router załaduje IOS, ale nie znajdzie pliku startup-config w NVRAM, uruchamia kreator trybu konfiguracji (setup mode)."
+  },
+  {
+    "id": 93,
+    "text": "Komputer hostujący próbuje wydzierżawić adres przez DHCP. Jaką wiadomość wysyła serwer do klienta, który wie, że może korzystać z podanych danych IP?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "DHCPDISCOVER"
+      },
+      {
+        "key": "b",
+        "text": "DHCPOFFER"
+      },
+      {
+        "key": "c",
+        "text": "DHCPPREQUEST"
+      },
+      {
+        "key": "d",
+        "text": "DHCPACK"
+      },
+      {
+        "key": "e",
+        "text": "DHCPNACK"
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "d"
+    ],
+    "topic": "Usługi sieciowe",
+    "explanation": "DHCPACK (Acknowledge) to finalne potwierdzenie od serwera, po którym klient może zacząć używać przydzielonego adresu IP."
+  },
+  {
+    "id": 94,
+    "text": "Skontaktuj się z eksponatem. Firma używa bloku adresów 128.107.0.0/16 dla swojej sieci. Jaka maska podsieci zapewniłaby maksymalną liczbę podsieci o tej samej wielkości, jednocześnie zapewniając wystarczającą liczbę adresów hostów dla każdej podsieci w dokumencie?",
+    "code": [],
+    "image": "images/diagram-006.png",
+    "options": [
+      {
+        "key": "a",
+        "text": "255.255.255.192"
+      },
+      {
+        "key": "b",
+        "text": "255.255.255.0"
+      },
+      {
+        "key": "c",
+        "text": "255.255.255.128"
+      },
+      {
+        "key": "d",
+        "text": "255.255.255.240"
+      },
+      {
+        "key": "e",
+        "text": "255.255.255.224"
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "c"
+    ],
+    "topic": "Adresacja IPv4 i podsieci",
+    "explanation": "Największa podsieć na diagramie wymaga 100 hostów -> potrzeba 7 bitów hosta (2^7 - 2 = 126), czyli maski /25 = 255.255.255.128."
+  },
+  {
+    "id": 95,
+    "text": "Odniesienie do eksponatu. Jaka jest maksymalna możliwa przepustowość między komputerem a serwerem?",
+    "code": [],
+    "image": "images/diagram-007.png",
+    "options": [
+      {
+        "key": "a",
+        "text": "10 Mb/s"
+      },
+      {
+        "key": "b",
+        "text": "1000 Mb/s"
+      },
+      {
+        "key": "c",
+        "text": "128 kb/s"
+      },
+      {
+        "key": "d",
+        "text": "100 Mb/s"
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "c"
+    ],
+    "topic": "Warstwa fizyczna i media",
+    "explanation": "Maksymalną przepustowość ścieżki wyznacza najwolniejsze łącze po drodze (wąskie gardło) — na diagramie jest to łącze szeregowe 128 kb/s."
+  },
+  {
+    "id": 96,
+    "text": "Skontaktuj się z dowodem. PC1 wysyła żądanie ARP, ponieważ musi wysłać pakiet do PC3. Co wydarzy się w tym scenariuszu?",
+    "code": [],
+    "image": "images/diagram-008.png",
+    "options": [
+      {
+        "key": "a",
+        "text": "SW1 wyśle odpowiedź ARP ze swoim adresem MAC Fa0/1."
+      },
+      {
+        "key": "b",
+        "text": "RT1 wysyła odpowiedź ARP z własnym adresem MAC Fa0/0."
+      },
+      {
+        "key": "c",
+        "text": "RT1 przekieruje żądanie ARP do PC3."
+      },
+      {
+        "key": "d",
+        "text": "RT1 wyśle odpowiedź ARP z adresem MAC PC3."
+      },
+      {
+        "key": "e",
+        "text": "RT1 wysyła odpowiedź ARP z własnym adresem MAC Fa0/1."
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "b"
+    ],
+    "topic": "Routing i ARP",
+    "explanation": "PC3 leży w innej sieci, więc PC1 wysyła żądanie ARP o swoją bramę domyślną — router RT1 odpowiada adresem MAC swojego interfejsu Fa0/0."
+  },
+  {
+    "id": 97,
+    "text": "Na przykładzie przedstawiono małą sieć przełączaną oraz zawartość tabeli adresów MAC przełącznika. PC1 wysłał ramkę zaadresowaną do PC3. Co przełącznik zrobi z ramą?",
+    "code": [],
+    "image": "images/diagram-009.png",
+    "options": [
+      {
+        "key": "a",
+        "text": "Przełącznik wyrzuca ramkę."
+      },
+      {
+        "key": "b",
+        "text": "Przełącznik przekieruje ramkę do wszystkich portów."
+      },
+      {
+        "key": "c",
+        "text": "Przełącznik przekieruje ramkę tylko do portu 2."
+      },
+      {
+        "key": "d",
+        "text": "Przełącznik przekieruje ramkę tylko do portów 1 i 3."
+      },
+      {
+        "key": "e",
+        "text": "Przełącznik przekieruje ramkę do wszystkich portów oprócz portu 4."
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "e"
+    ],
+    "topic": "Przełączanie i Ethernet",
+    "explanation": "Docelowego adresu MAC PC3 (12-34-56-78-9A-BE) nie ma w tabeli MAC, więc przełącznik zalewa (floods) ramką wszystkie porty oprócz portu 4, z którego przyszła."
+  },
+  {
+    "id": 98,
+    "text": "Mając sieć 172.18.109.0, jaka maska podsieci byłaby użyta, gdyby dostępnych było 6 bitów hosta?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "255.255.192.0"
+      },
+      {
+        "key": "b",
+        "text": "255.255.224.0"
+      },
+      {
+        "key": "c",
+        "text": "255.255.255.192"
+      },
+      {
+        "key": "d",
+        "text": "255.255.255.248"
+      },
+      {
+        "key": "e",
+        "text": "255.255.255.252"
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "c"
+    ],
+    "topic": "Adresacja IPv4 i podsieci",
+    "explanation": "6 bitów hosta oznacza 32 - 6 = 26 bitów sieci (/26), czyli maskę 255.255.255.192."
+  },
+  {
+    "id": 99,
+    "text": "Jaką usługę zapewnia POP3?",
+    "code": [],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "Pobiera pocztę e-mail z serwera, pobierając ją do lokalnej aplikacji pocztowej klienta."
+      },
+      {
+        "key": "b",
+        "text": "Aplikacja umożliwiająca rozmowy w czasie rzeczywistym między zdalnymi użytkownikami."
+      },
+      {
+        "key": "c",
+        "text": "Umożliwia zdalny dostęp do urządzeń sieciowych i serwerów."
+      },
+      {
+        "key": "d",
+        "text": "Wykorzystuje szyfrowanie do zapewnienia bezpiecznego zdalnego dostępu do urządzeń sieciowych i serwerów."
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "a"
+    ],
+    "topic": "Usługi sieciowe",
+    "explanation": "POP3 (Post Office Protocol v3) służy do pobierania wiadomości e-mail z serwera pocztowego do lokalnego klienta."
+  },
+  {
+    "id": 100,
+    "text": "Odniesienie do rysunku. Administrator sieci łączy nowego hosta z LAN Rejestratora. Host musi komunikować się z sieciami zdalnymi. Jaki adres IP byłby skonfigurowany jako domyślna brama na nowym hostie?",
+    "code": [
+      "Floor(config)# interface gi0/1",
+      "Floor(config-if)# description Connects to the Registrar LAN",
+      "Floor(config-if)# ip address 192.168.235.234 255.255.255.0",
+      "Floor(config-if)# no shutdown",
+      "Floor(config-if)# interface gi0/0",
+      "Floor(config-if)# description Connects to the Manager LAN",
+      "Floor(config-if)# ip address 192.168.234.114 255.255.255.0",
+      "Floor(config-if)# no shutdown",
+      "Floor(config-if)# interface s0/0/0",
+      "Floor(config-if)# description Connects to the ISP",
+      "Floor(config-if)# ip address 10.234.235.254 255.255.255.0",
+      "Floor(config-if)# no shutdown",
+      "Floor(config-if)# interface s0/0/1",
+      "Floor(config-if)# description Connects to the Head Office WAN",
+      "Floor(config-if)# ip address 203.0.113.3 255.255.255.0",
+      "Floor(config-if)# no shutdown",
+      "Floor(config-if)# end"
+    ],
+    "image": null,
+    "options": [
+      {
+        "key": "a",
+        "text": "192.168.235.234"
+      },
+      {
+        "key": "b",
+        "text": "203.0.113.3"
+      },
+      {
+        "key": "c",
+        "text": "192.168.235.1"
+      },
+      {
+        "key": "d",
+        "text": "10.234.235.254"
+      },
+      {
+        "key": "e",
+        "text": "192.168.234.114"
+      }
+    ],
+    "selectCount": 1,
+    "correct": [
+      "a"
+    ],
+    "topic": "Cisco IOS i konfiguracja",
+    "explanation": "Interfejs gi0/1 ma opis 'Connects to the Registrar LAN' i adres IP 192.168.235.234 — to jest domyślna brama dla hostów w tej sieci LAN."
+  }
+]
